@@ -137,6 +137,8 @@ type APIClient struct {
 
 	LinkedAccountsApi *LinkedAccountsApiService
 
+	LogoutSettingsApi *LogoutSettingsApiService
+
 	MFAPairingKeysApi *MFAPairingKeysApiService
 
 	NotificationsPoliciesApi *NotificationsPoliciesApiService
@@ -299,6 +301,7 @@ func NewAPIClient(cfg *Configuration) *APIClient {
 	c.LanguagesApi = (*LanguagesApiService)(&c.common)
 	c.LicensesApi = (*LicensesApiService)(&c.common)
 	c.LinkedAccountsApi = (*LinkedAccountsApiService)(&c.common)
+	c.LogoutSettingsApi = (*LogoutSettingsApiService)(&c.common)
 	c.MFAPairingKeysApi = (*MFAPairingKeysApiService)(&c.common)
 	c.NotificationsPoliciesApi = (*NotificationsPoliciesApiService)(&c.common)
 	c.NotificationsSettingsApi = (*NotificationsSettingsApiService)(&c.common)
