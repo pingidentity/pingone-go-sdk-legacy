@@ -4412,14 +4412,14 @@ components:
           message: message
       properties:
         code:
-          description: "The deployment status code.\n- `POLICIES_CREATE_IN_PROGRESS`\t\
-            The policy bundle for the API service's managed policies is being created.\n\
-            - `DECISION_ENDPOINT_CREATE_IN_PROGRESS`\tA decision endpoint is being\
-            \ created for the API service.\n- `DECISION_ENDPOINT_UPDATE_IN_PROGRESS`\t\
-            The API service's decision endpoint is being updated.\n- `DEPLOYMENT_SUCCESSFUL`\t\
-            The API service's policies have been successfully deployed.\n- `DEPLOYMENT_FAILED`\t\
-            HAP-MGMT was unable to deploy the API service's policies.\n- `DEPLOYMENT_UNINITIALIZED`\t\
-            A deployment has not yet been attempted.\n"
+          description: |
+            The deployment status code.
+            - `POLICIES_CREATE_IN_PROGRESS` — The policy bundle for the API service's managed policies is being created.
+            - `DECISION_ENDPOINT_CREATE_IN_PROGRESS` — A decision endpoint is being created for the API service.
+            - `DECISION_ENDPOINT_UPDATE_IN_PROGRESS` — The API service's decision endpoint is being updated.
+            - `DEPLOYMENT_SUCCESSFUL` — The API service's policies have been successfully deployed.
+            - `DEPLOYMENT_FAILED` — HAP-MGMT was unable to deploy the API service's policies.
+            - `DEPLOYMENT_UNINITIALIZED` — A deployment has not yet been attempted.
           enum:
           - POLICIES_CREATE_IN_PROGRESS
           - DECISION_ENDPOINT_CREATE_IN_PROGRESS

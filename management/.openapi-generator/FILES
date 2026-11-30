@@ -44,6 +44,7 @@ api_language_localization_status.go
 api_languages.go
 api_licenses.go
 api_linked_accounts.go
+api_logout_settings.go
 api_mfa_pairing_keys.go
 api_notifications_policies.go
 api_notifications_settings.go
@@ -583,6 +584,8 @@ docs/LicensesApi.md
 docs/LinkedAccountsApi.md
 docs/LinksHATEOASValue.md
 docs/LocaleTranslation.md
+docs/LogoutSettings.md
+docs/LogoutSettingsApi.md
 docs/MFAPairingKeysApi.md
 docs/NotificationsPoliciesApi.md
 docs/NotificationsPolicy.md
@@ -1261,6 +1264,7 @@ model_license_users.go
 model_license_verify.go
 model_links_hateoas_value.go
 model_locale_translation.go
+model_logout_settings.go
 model_notifications_policy.go
 model_notifications_policy_cooldown_configuration.go
 model_notifications_policy_cooldown_configuration_method.go

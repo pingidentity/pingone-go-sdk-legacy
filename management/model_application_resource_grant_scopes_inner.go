@@ -19,7 +19,7 @@ var _ MappedNullable = &ApplicationResourceGrantScopesInner{}
 
 // ApplicationResourceGrantScopesInner struct for ApplicationResourceGrantScopesInner
 type ApplicationResourceGrantScopesInner struct {
-	// id A array that specifies the IDs of the scopes associated with this grant. This is a required property.
+	// An array that specifies the IDs of the scopes associated with this grant. This is a required property.
 	Id string `json:"id"`
 }
 
