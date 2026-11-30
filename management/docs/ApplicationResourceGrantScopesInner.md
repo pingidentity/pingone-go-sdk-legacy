@@ -4,7 +4,7 @@
 
 Name | Type | Description | Notes
 ------------ | ------------- | ------------- | -------------
-**Id** | **string** | id A array that specifies the IDs of the scopes associated with this grant. This is a required property. | 
+**Id** | **string** | An array that specifies the IDs of the scopes associated with this grant. This is a required property. | 
 
 ## Methods
 

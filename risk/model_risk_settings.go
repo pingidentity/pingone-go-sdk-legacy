@@ -21,7 +21,7 @@ var _ MappedNullable = &RiskSettings{}
 // RiskSettings struct for RiskSettings
 type RiskSettings struct {
 	Links         *map[string]LinksHATEOASValue `json:"_links,omitempty"`
-	DataRetention *RiskSettingsDataRetention    `json:"dataRetention,omitempty"`
+	DataRetention RiskSettingsDataRetention     `json:"dataRetention"`
 	Environment   *ObjectEnvironment            `json:"environment,omitempty"`
 	// The date and time the Protect settings were last updated (format ISO-8061).
 	UpdatedAt *time.Time `json:"updatedAt,omitempty"`
@@ -31,8 +31,9 @@ type RiskSettings struct {
 // This constructor will assign default values to properties that have it defined,
 // and makes sure properties required by API are set, but the set of arguments
 // will change when the set of required properties is changed
-func NewRiskSettings() *RiskSettings {
+func NewRiskSettings(dataRetention RiskSettingsDataRetention) *RiskSettings {
 	this := RiskSettings{}
+	this.DataRetention = dataRetention
 	return &this
 }
 
@@ -76,36 +77,28 @@ func (o *RiskSettings) SetLinks(v map[string]LinksHATEOASValue) {
 	o.Links = &v
 }
 
-// GetDataRetention returns the DataRetention field value if set, zero value otherwise.
+// GetDataRetention returns the DataRetention field value
 func (o *RiskSettings) GetDataRetention() RiskSettingsDataRetention {
-	if o == nil || IsNil(o.DataRetention) {
+	if o == nil {
 		var ret RiskSettingsDataRetention
 		return ret
 	}
-	return *o.DataRetention
+
+	return o.DataRetention
 }
 
-// GetDataRetentionOk returns a tuple with the DataRetention field value if set, nil otherwise
+// GetDataRetentionOk returns a tuple with the DataRetention field value
 // and a boolean to check if the value has been set.
 func (o *RiskSettings) GetDataRetentionOk() (*RiskSettingsDataRetention, bool) {
-	if o == nil || IsNil(o.DataRetention) {
+	if o == nil {
 		return nil, false
 	}
-	return o.DataRetention, true
+	return &o.DataRetention, true
 }
 
-// HasDataRetention returns a boolean if a field has been set.
-func (o *RiskSettings) HasDataRetention() bool {
-	if o != nil && !IsNil(o.DataRetention) {
-		return true
-	}
-
-	return false
-}
-
-// SetDataRetention gets a reference to the given RiskSettingsDataRetention and assigns it to the DataRetention field.
+// SetDataRetention sets field value
 func (o *RiskSettings) SetDataRetention(v RiskSettingsDataRetention) {
-	o.DataRetention = &v
+	o.DataRetention = v
 }
 
 // GetEnvironment returns the Environment field value if set, zero value otherwise.
@@ -185,9 +178,7 @@ func (o RiskSettings) ToMap() (map[string]interface{}, error) {
 	if !IsNil(o.Links) {
 		toSerialize["_links"] = o.Links
 	}
-	if !IsNil(o.DataRetention) {
-		toSerialize["dataRetention"] = o.DataRetention
-	}
+	toSerialize["dataRetention"] = o.DataRetention
 	if !IsNil(o.Environment) {
 		toSerialize["environment"] = o.Environment
 	}

@@ -3377,6 +3377,8 @@ components:
           format: date-time
           readOnly: true
           type: string
+      required:
+      - dataRetention
       type: object
     LinksHATEOAS_value:
       example:
