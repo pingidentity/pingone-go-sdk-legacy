@@ -27,6 +27,7 @@ Name | Type | Description | Notes
 **TokenEndpointAuthMethod** | [**EnumIdentityProviderOIDCTokenAuthMethod**](EnumIdentityProviderOIDCTokenAuthMethod.md) |  | [default to ENUMIDENTITYPROVIDEROIDCTOKENAUTHMETHOD_CLIENT_SECRET_BASIC]
 **UserInfoEndpoint** | Pointer to **string** | A string that specifies the OIDC identity provider&#39;s userInfo endpoint. | [optional] 
 **PkceMethod** | Pointer to [**EnumIdentityProviderPKCEMethod**](EnumIdentityProviderPKCEMethod.md) |  | [optional] [default to ENUMIDENTITYPROVIDERPKCEMETHOD_NONE]
+**ExternalIdpAccountLinkingAttribute** | Pointer to **string** | A string that specifies the attribute to use as the account linking attribute. For OIDC identity providers, this is typically the &#x60;sub&#x60; claim from the ID token (&#x60;providerAttributes.sub&#x60;). A different ID token claim can be used instead, and the value must begin with &#x60;providerAttributes.&#x60; followed by the claim name (for example, &#x60;providerAttributes.email&#x60;). The claim must uniquely identify each user and be present in the ID token. A mutable or non-unique value can cause PingOne to link an IdP account to the wrong PingOne user, which can lead to significant risks of account takeover or impersonation. When not set, PingOne uses &#x60;providerAttributes.sub&#x60;. | [optional] 
 
 ## Methods
 
@@ -566,6 +567,31 @@ SetPkceMethod sets PkceMethod field to given value.
 `func (o *IdentityProviderOIDC) HasPkceMethod() bool`
 
 HasPkceMethod returns a boolean if a field has been set.
+
+### GetExternalIdpAccountLinkingAttribute
+
+`func (o *IdentityProviderOIDC) GetExternalIdpAccountLinkingAttribute() string`
+
+GetExternalIdpAccountLinkingAttribute returns the ExternalIdpAccountLinkingAttribute field if non-nil, zero value otherwise.
+
+### GetExternalIdpAccountLinkingAttributeOk
+
+`func (o *IdentityProviderOIDC) GetExternalIdpAccountLinkingAttributeOk() (*string, bool)`
+
+GetExternalIdpAccountLinkingAttributeOk returns a tuple with the ExternalIdpAccountLinkingAttribute field if it's non-nil, zero value otherwise
+and a boolean to check if the value has been set.
+
+### SetExternalIdpAccountLinkingAttribute
+
+`func (o *IdentityProviderOIDC) SetExternalIdpAccountLinkingAttribute(v string)`
+
+SetExternalIdpAccountLinkingAttribute sets ExternalIdpAccountLinkingAttribute field to given value.
+
+### HasExternalIdpAccountLinkingAttribute
+
+`func (o *IdentityProviderOIDC) HasExternalIdpAccountLinkingAttribute() bool`
+
+HasExternalIdpAccountLinkingAttribute returns a boolean if a field has been set.
 
 
 [[Back to Model list]](../README.md#documentation-for-models) [[Back to API list]](../README.md#documentation-for-api-endpoints) [[Back to README]](../README.md)

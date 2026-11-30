@@ -27,6 +27,7 @@ Name | Type | Description | Notes
 **SloEndpoint** | Pointer to **string** | The logout endpoint URL. This is an optional property. However, if a &#x60;sloEndpoint&#x60; logout endpoint URL is not defined, logout actions result in an error. | [optional] 
 **SloResponseEndpoint** | Pointer to **string** | The endpoint URL to submit the logout response. If a value is not provided, the &#x60;sloEndpoint&#x60; property value is used to submit SLO response. | [optional] 
 **SloWindow** | Pointer to **int32** | Defines how long PingOne can exchange logout messages with the application, specifically a &#x60;LogoutRequest&#x60; from the application, since the initial request. PingOne can also send a &#x60;LogoutRequest&#x60; to the application when a single logout is initiated by the user from other session participants, such as an application or identity provider. This setting is per application. The SLO logout is separate from the user session logout that revokes all tokens. | [optional] 
+**ExternalIdpAccountLinkingAttribute** | Pointer to **string** | A string that specifies the attribute to use as the account linking attribute. For SAML identity providers, this is typically the SAML &#x60;subject&#x60; attribute from the SAML assertion (&#x60;samlAssertion.subject&#x60;). A different SAML assertion attribute can be used instead, and the value must begin with &#x60;providerAttributes.&#x60; followed by the attribute name (for example, &#x60;providerAttributes.email&#x60;). The attribute must uniquely identify each user and be present in the SAML assertion. A mutable or non-unique value can cause PingOne to link an IdP account to the wrong PingOne user, which can lead to significant risks of account takeover or impersonation. When not set, PingOne uses &#x60;samlAssertion.subject&#x60;. | [optional] 
 
 ## Methods
 
@@ -581,6 +582,31 @@ SetSloWindow sets SloWindow field to given value.
 `func (o *IdentityProviderSAML) HasSloWindow() bool`
 
 HasSloWindow returns a boolean if a field has been set.
+
+### GetExternalIdpAccountLinkingAttribute
+
+`func (o *IdentityProviderSAML) GetExternalIdpAccountLinkingAttribute() string`
+
+GetExternalIdpAccountLinkingAttribute returns the ExternalIdpAccountLinkingAttribute field if non-nil, zero value otherwise.
+
+### GetExternalIdpAccountLinkingAttributeOk
+
+`func (o *IdentityProviderSAML) GetExternalIdpAccountLinkingAttributeOk() (*string, bool)`
+
+GetExternalIdpAccountLinkingAttributeOk returns a tuple with the ExternalIdpAccountLinkingAttribute field if it's non-nil, zero value otherwise
+and a boolean to check if the value has been set.
+
+### SetExternalIdpAccountLinkingAttribute
+
+`func (o *IdentityProviderSAML) SetExternalIdpAccountLinkingAttribute(v string)`
+
+SetExternalIdpAccountLinkingAttribute sets ExternalIdpAccountLinkingAttribute field to given value.
+
+### HasExternalIdpAccountLinkingAttribute
+
+`func (o *IdentityProviderSAML) HasExternalIdpAccountLinkingAttribute() bool`
+
+HasExternalIdpAccountLinkingAttribute returns a boolean if a field has been set.
 
 
 [[Back to Model list]](../README.md#documentation-for-models) [[Back to API list]](../README.md#documentation-for-api-endpoints) [[Back to README]](../README.md)

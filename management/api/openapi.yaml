@@ -44499,6 +44499,18 @@ components:
             type: string
           pkceMethod:
             $ref: '#/components/schemas/EnumIdentityProviderPKCEMethod'
+          externalIdpAccountLinkingAttribute:
+            description: "A string that specifies the attribute to use as the account\
+              \ linking attribute. For OIDC identity providers, this is typically\
+              \ the `sub` claim from the ID token (`providerAttributes.sub`). A different\
+              \ ID token claim can be used instead, and the value must begin with\
+              \ `providerAttributes.` followed by the claim name (for example, `providerAttributes.email`).\
+              \ The claim must uniquely identify each user and be present in the ID\
+              \ token. A mutable or non-unique value can cause PingOne to link an\
+              \ IdP account to the wrong PingOne user, which can lead to significant\
+              \ risks of account takeover or impersonation. When not set, PingOne\
+              \ uses `providerAttributes.sub`."
+            type: string
         required:
         - authorizationEndpoint
         - clientId
@@ -44609,6 +44621,18 @@ components:
               \ This setting is per application. The SLO logout is separate from the\
               \ user session logout that revokes all tokens."
             type: integer
+          externalIdpAccountLinkingAttribute:
+            description: "A string that specifies the attribute to use as the account\
+              \ linking attribute. For SAML identity providers, this is typically\
+              \ the SAML `subject` attribute from the SAML assertion (`samlAssertion.subject`).\
+              \ A different SAML assertion attribute can be used instead, and the\
+              \ value must begin with `providerAttributes.` followed by the attribute\
+              \ name (for example, `providerAttributes.email`). The attribute must\
+              \ uniquely identify each user and be present in the SAML assertion.\
+              \ A mutable or non-unique value can cause PingOne to link an IdP account\
+              \ to the wrong PingOne user, which can lead to significant risks of\
+              \ account takeover or impersonation. When not set, PingOne uses `samlAssertion.subject`."
+            type: string
         required:
         - idpEntityId
         - idpVerification

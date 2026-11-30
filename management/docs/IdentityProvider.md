@@ -29,6 +29,7 @@ Name | Type | Description | Notes
 **TokenEndpointAuthMethod** | [**EnumIdentityProviderOIDCTokenAuthMethod**](EnumIdentityProviderOIDCTokenAuthMethod.md) |  | [default to ENUMIDENTITYPROVIDEROIDCTOKENAUTHMETHOD_CLIENT_SECRET_BASIC]
 **UserInfoEndpoint** | Pointer to **string** | A string that specifies the OIDC identity provider&#39;s userInfo endpoint. | [optional] 
 **PkceMethod** | Pointer to [**EnumIdentityProviderPKCEMethod**](EnumIdentityProviderPKCEMethod.md) |  | [optional] [default to ENUMIDENTITYPROVIDERPKCEMETHOD_NONE]
+**ExternalIdpAccountLinkingAttribute** | Pointer to **string** | A string that specifies the attribute to use as the account linking attribute. For SAML identity providers, this is typically the SAML &#x60;subject&#x60; attribute from the SAML assertion (&#x60;samlAssertion.subject&#x60;). A different SAML assertion attribute can be used instead, and the value must begin with &#x60;providerAttributes.&#x60; followed by the attribute name (for example, &#x60;providerAttributes.email&#x60;). The attribute must uniquely identify each user and be present in the SAML assertion. A mutable or non-unique value can cause PingOne to link an IdP account to the wrong PingOne user, which can lead to significant risks of account takeover or impersonation. When not set, PingOne uses &#x60;samlAssertion.subject&#x60;. | [optional] 
 **ClientSecretSigningKey** | **string** | A string that specifies the private key that is used to generate a client secret. This is a required property. | 
 **KeyId** | **string** | A 10-character string that Apple uses to identify an authentication key. This is a required property. | 
 **TeamId** | **string** | A 10-character string that Apple uses to identify teams. This is a required property. | 
@@ -624,6 +625,31 @@ SetPkceMethod sets PkceMethod field to given value.
 `func (o *IdentityProvider) HasPkceMethod() bool`
 
 HasPkceMethod returns a boolean if a field has been set.
+
+### GetExternalIdpAccountLinkingAttribute
+
+`func (o *IdentityProvider) GetExternalIdpAccountLinkingAttribute() string`
+
+GetExternalIdpAccountLinkingAttribute returns the ExternalIdpAccountLinkingAttribute field if non-nil, zero value otherwise.
+
+### GetExternalIdpAccountLinkingAttributeOk
+
+`func (o *IdentityProvider) GetExternalIdpAccountLinkingAttributeOk() (*string, bool)`
+
+GetExternalIdpAccountLinkingAttributeOk returns a tuple with the ExternalIdpAccountLinkingAttribute field if it's non-nil, zero value otherwise
+and a boolean to check if the value has been set.
+
+### SetExternalIdpAccountLinkingAttribute
+
+`func (o *IdentityProvider) SetExternalIdpAccountLinkingAttribute(v string)`
+
+SetExternalIdpAccountLinkingAttribute sets ExternalIdpAccountLinkingAttribute field to given value.
+
+### HasExternalIdpAccountLinkingAttribute
+
+`func (o *IdentityProvider) HasExternalIdpAccountLinkingAttribute() bool`
+
+HasExternalIdpAccountLinkingAttribute returns a boolean if a field has been set.
 
 ### GetClientSecretSigningKey
 
