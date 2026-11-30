@@ -1,3 +1,7 @@
+# v0.86.0 (2026-11-30)
+
+* **Enhancement** Added the `externalIdpAccountLinkingAttribute` property to the `IdentityProviderOIDC` and `IdentityProviderSAML` data models to align with the API.
+
 # v0.85.0 (2026-11-23)
 
 * **Enhancement** Added `WHATS_APP` to the `EnumTemplateContentDeliveryMethod` data type, and added the `TemplateContentWhatsApp` data model (with the `whatsAppTemplate` property) to the `TemplateContent` oneOf union to align with the API.

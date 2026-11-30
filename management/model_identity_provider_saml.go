@@ -55,6 +55,8 @@ type IdentityProviderSAML struct {
 	SloResponseEndpoint *string `json:"sloResponseEndpoint,omitempty"`
 	// Defines how long PingOne can exchange logout messages with the application, specifically a `LogoutRequest` from the application, since the initial request. PingOne can also send a `LogoutRequest` to the application when a single logout is initiated by the user from other session participants, such as an application or identity provider. This setting is per application. The SLO logout is separate from the user session logout that revokes all tokens.
 	SloWindow *int32 `json:"sloWindow,omitempty"`
+	// A string that specifies the attribute to use as the account linking attribute. For SAML identity providers, this is typically the SAML `subject` attribute from the SAML assertion (`samlAssertion.subject`). A different SAML assertion attribute can be used instead, and the value must begin with `providerAttributes.` followed by the attribute name (for example, `providerAttributes.email`). The attribute must uniquely identify each user and be present in the SAML assertion. A mutable or non-unique value can cause PingOne to link an IdP account to the wrong PingOne user, which can lead to significant risks of account takeover or impersonation. When not set, PingOne uses `samlAssertion.subject`.
+	ExternalIdpAccountLinkingAttribute *string `json:"externalIdpAccountLinkingAttribute,omitempty"`
 }
 
 // NewIdentityProviderSAML instantiates a new IdentityProviderSAML object
@@ -758,6 +760,38 @@ func (o *IdentityProviderSAML) SetSloWindow(v int32) {
 	o.SloWindow = &v
 }
 
+// GetExternalIdpAccountLinkingAttribute returns the ExternalIdpAccountLinkingAttribute field value if set, zero value otherwise.
+func (o *IdentityProviderSAML) GetExternalIdpAccountLinkingAttribute() string {
+	if o == nil || IsNil(o.ExternalIdpAccountLinkingAttribute) {
+		var ret string
+		return ret
+	}
+	return *o.ExternalIdpAccountLinkingAttribute
+}
+
+// GetExternalIdpAccountLinkingAttributeOk returns a tuple with the ExternalIdpAccountLinkingAttribute field value if set, nil otherwise
+// and a boolean to check if the value has been set.
+func (o *IdentityProviderSAML) GetExternalIdpAccountLinkingAttributeOk() (*string, bool) {
+	if o == nil || IsNil(o.ExternalIdpAccountLinkingAttribute) {
+		return nil, false
+	}
+	return o.ExternalIdpAccountLinkingAttribute, true
+}
+
+// HasExternalIdpAccountLinkingAttribute returns a boolean if a field has been set.
+func (o *IdentityProviderSAML) HasExternalIdpAccountLinkingAttribute() bool {
+	if o != nil && !IsNil(o.ExternalIdpAccountLinkingAttribute) {
+		return true
+	}
+
+	return false
+}
+
+// SetExternalIdpAccountLinkingAttribute gets a reference to the given string and assigns it to the ExternalIdpAccountLinkingAttribute field.
+func (o *IdentityProviderSAML) SetExternalIdpAccountLinkingAttribute(v string) {
+	o.ExternalIdpAccountLinkingAttribute = &v
+}
+
 func (o IdentityProviderSAML) MarshalJSON() ([]byte, error) {
 	toSerialize, err := o.ToMap()
 	if err != nil {
@@ -820,6 +854,9 @@ func (o IdentityProviderSAML) ToMap() (map[string]interface{}, error) {
 	}
 	if !IsNil(o.SloWindow) {
 		toSerialize["sloWindow"] = o.SloWindow
+	}
+	if !IsNil(o.ExternalIdpAccountLinkingAttribute) {
+		toSerialize["externalIdpAccountLinkingAttribute"] = o.ExternalIdpAccountLinkingAttribute
 	}
 	return toSerialize, nil
 }

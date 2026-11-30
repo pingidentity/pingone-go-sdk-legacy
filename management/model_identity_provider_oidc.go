@@ -57,6 +57,8 @@ type IdentityProviderOIDC struct {
 	// A string that specifies the OIDC identity provider's userInfo endpoint.
 	UserInfoEndpoint *string                         `json:"userInfoEndpoint,omitempty"`
 	PkceMethod       *EnumIdentityProviderPKCEMethod `json:"pkceMethod,omitempty"`
+	// A string that specifies the attribute to use as the account linking attribute. For OIDC identity providers, this is typically the `sub` claim from the ID token (`providerAttributes.sub`). A different ID token claim can be used instead, and the value must begin with `providerAttributes.` followed by the claim name (for example, `providerAttributes.email`). The claim must uniquely identify each user and be present in the ID token. A mutable or non-unique value can cause PingOne to link an IdP account to the wrong PingOne user, which can lead to significant risks of account takeover or impersonation. When not set, PingOne uses `providerAttributes.sub`.
+	ExternalIdpAccountLinkingAttribute *string `json:"externalIdpAccountLinkingAttribute,omitempty"`
 }
 
 // NewIdentityProviderOIDC instantiates a new IdentityProviderOIDC object
@@ -741,6 +743,38 @@ func (o *IdentityProviderOIDC) SetPkceMethod(v EnumIdentityProviderPKCEMethod) {
 	o.PkceMethod = &v
 }
 
+// GetExternalIdpAccountLinkingAttribute returns the ExternalIdpAccountLinkingAttribute field value if set, zero value otherwise.
+func (o *IdentityProviderOIDC) GetExternalIdpAccountLinkingAttribute() string {
+	if o == nil || IsNil(o.ExternalIdpAccountLinkingAttribute) {
+		var ret string
+		return ret
+	}
+	return *o.ExternalIdpAccountLinkingAttribute
+}
+
+// GetExternalIdpAccountLinkingAttributeOk returns a tuple with the ExternalIdpAccountLinkingAttribute field value if set, nil otherwise
+// and a boolean to check if the value has been set.
+func (o *IdentityProviderOIDC) GetExternalIdpAccountLinkingAttributeOk() (*string, bool) {
+	if o == nil || IsNil(o.ExternalIdpAccountLinkingAttribute) {
+		return nil, false
+	}
+	return o.ExternalIdpAccountLinkingAttribute, true
+}
+
+// HasExternalIdpAccountLinkingAttribute returns a boolean if a field has been set.
+func (o *IdentityProviderOIDC) HasExternalIdpAccountLinkingAttribute() bool {
+	if o != nil && !IsNil(o.ExternalIdpAccountLinkingAttribute) {
+		return true
+	}
+
+	return false
+}
+
+// SetExternalIdpAccountLinkingAttribute gets a reference to the given string and assigns it to the ExternalIdpAccountLinkingAttribute field.
+func (o *IdentityProviderOIDC) SetExternalIdpAccountLinkingAttribute(v string) {
+	o.ExternalIdpAccountLinkingAttribute = &v
+}
+
 func (o IdentityProviderOIDC) MarshalJSON() ([]byte, error) {
 	toSerialize, err := o.ToMap()
 	if err != nil {
@@ -797,6 +831,9 @@ func (o IdentityProviderOIDC) ToMap() (map[string]interface{}, error) {
 	}
 	if !IsNil(o.PkceMethod) {
 		toSerialize["pkceMethod"] = o.PkceMethod
+	}
+	if !IsNil(o.ExternalIdpAccountLinkingAttribute) {
+		toSerialize["externalIdpAccountLinkingAttribute"] = o.ExternalIdpAccountLinkingAttribute
 	}
 	return toSerialize, nil
 }
