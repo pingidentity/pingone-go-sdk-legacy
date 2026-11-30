@@ -84,6 +84,7 @@ tags:
 - name: Languages
 - name: Language Localization Status
 - name: Licenses
+- name: Logout Settings
 - name: Notifications
 - name: Notifications Templates
 - name: Notifications Settings
@@ -19062,6 +19063,190 @@ paths:
       summary: READ Image
       tags:
       - Images
+  /environments/{environmentID}/logoutSettings:
+    get:
+      operationId: readLogoutSettings
+      parameters:
+      - description: |
+          An ID for telemetry purposes to correlate transactions with client systems through PingOne products. This may be a user defined value. If a value isn't provided on the API request, a unique value will be generated in the API response. See [External transaction and session IDs](https://apidocs.pingidentity.com/pingone/platform/v1/api/#external-transaction-and-session-ids) for more information.
+          Any invalid characters will be converted to underscores. The following characters are allowed:
+          Unicode letters, combining marks, numeric characters, dots, underscores, dashes
+          `/`, `@`, `=`, `#`, `+`
+        explode: false
+        in: header
+        name: X-Ping-External-Transaction-ID
+        required: false
+        schema:
+          maxLength: 100
+          type: string
+        style: simple
+      - description: |
+          An ID for telemetry purposes to correlate sessions with client systems through PingOne products. This may be a user defined value. If a value isn't provided on the API request, a unique value will be generated in the API response. See [External transaction and session IDs](https://apidocs.pingidentity.com/pingone/platform/v1/api/#external-transaction-and-session-ids) for more information.
+          Any invalid characters will be converted to underscores. The following characters are allowed:
+          Unicode letters, combining marks, numeric characters, dots, underscores, dashes
+          `/`, `@`, `=`, `#`, `+`
+        explode: false
+        in: header
+        name: X-Ping-External-Session-ID
+        required: false
+        schema:
+          maxLength: 100
+          type: string
+        style: simple
+      - explode: false
+        in: path
+        name: environmentID
+        required: true
+        schema:
+          type: string
+        style: simple
+      responses:
+        "400":
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/P1Error'
+          description: "Invalid request received.  Malformed JSON, malformed HTTP\
+            \ request."
+        "401":
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/P1Error'
+          description: Request failed due to authorization issue.
+        "403":
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/P1Error'
+          description: Request failed due to authorization issue.
+        "404":
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/P1Error'
+          description: Not found.
+        "409":
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/P1Error'
+          description: Conflict.
+        "429":
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/P1Error'
+          description: Request was rate limited
+        "500":
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/P1Error'
+          description: Uncaught error occurred.  Platform outage
+        "200":
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/LogoutSettings'
+          description: Successful response
+      summary: READ Logout Settings
+      tags:
+      - Logout Settings
+    put:
+      operationId: updateLogoutSettings
+      parameters:
+      - description: |
+          An ID for telemetry purposes to correlate transactions with client systems through PingOne products. This may be a user defined value. If a value isn't provided on the API request, a unique value will be generated in the API response. See [External transaction and session IDs](https://apidocs.pingidentity.com/pingone/platform/v1/api/#external-transaction-and-session-ids) for more information.
+          Any invalid characters will be converted to underscores. The following characters are allowed:
+          Unicode letters, combining marks, numeric characters, dots, underscores, dashes
+          `/`, `@`, `=`, `#`, `+`
+        explode: false
+        in: header
+        name: X-Ping-External-Transaction-ID
+        required: false
+        schema:
+          maxLength: 100
+          type: string
+        style: simple
+      - description: |
+          An ID for telemetry purposes to correlate sessions with client systems through PingOne products. This may be a user defined value. If a value isn't provided on the API request, a unique value will be generated in the API response. See [External transaction and session IDs](https://apidocs.pingidentity.com/pingone/platform/v1/api/#external-transaction-and-session-ids) for more information.
+          Any invalid characters will be converted to underscores. The following characters are allowed:
+          Unicode letters, combining marks, numeric characters, dots, underscores, dashes
+          `/`, `@`, `=`, `#`, `+`
+        explode: false
+        in: header
+        name: X-Ping-External-Session-ID
+        required: false
+        schema:
+          maxLength: 100
+          type: string
+        style: simple
+      - explode: false
+        in: path
+        name: environmentID
+        required: true
+        schema:
+          type: string
+        style: simple
+      requestBody:
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/LogoutSettings'
+      responses:
+        "400":
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/P1Error'
+          description: "Invalid request received.  Malformed JSON, malformed HTTP\
+            \ request."
+        "401":
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/P1Error'
+          description: Request failed due to authorization issue.
+        "403":
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/P1Error'
+          description: Request failed due to authorization issue.
+        "404":
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/P1Error'
+          description: Not found.
+        "409":
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/P1Error'
+          description: Conflict.
+        "429":
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/P1Error'
+          description: Request was rate limited
+        "500":
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/P1Error'
+          description: Uncaught error occurred.  Platform outage
+        "200":
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/LogoutSettings'
+          description: Successful response
+      summary: UPDATE Logout Settings
+      tags:
+      - Logout Settings
   /environments/{environmentID}/integrations:
     get:
       operationId: readAllIntegrationMetadata
@@ -45045,6 +45230,65 @@ components:
       required:
       - name
       type: object
+    LogoutSettings:
+      example:
+        enableCrossProtocolSLO: true
+        environment:
+          id: id
+        postLogoutRedirectUris:
+        - postLogoutRedirectUris
+        - postLogoutRedirectUris
+        enableAltOidcPostLogoutUriValidation: true
+      properties:
+        environment:
+          $ref: '#/components/schemas/ObjectEnvironment'
+        enableCrossProtocolSLO:
+          description: "Enables or disables cross protocol single logout (SLO). Defaults\
+            \ to `false`. If enabled, and PingOne receives one of the following supported\
+            \ protocol logout requests - an OpenID Connect (OIDC) relying party (RP)-initiated\
+            \ logout at `/as/signoff`, a WS-Federation wa=wsignout1.0 request at `/wsf/prp/{appId}`,\
+            \ a SAML 2.0 SLO request from a SAML application at `/saml20/idp/slo`,\
+            \ a SAML 2.0 SLO request from a SAML IdP at `/saml20/sp/slo`, or an HTTP\
+            \ GET request at `/saml20/startslo` - PingOne sends the following logout\
+            \ requests to applications and IdPs associated with the same session -\
+            \ OIDC front-channel logout requests to OIDC-based applications, WS-Federation\
+            \ wa=wsignoutcleanup1.0 cleanup requests to WS-FED applications, SAML\
+            \ 2.0 SLO to and from SAML applications, and SAML 2.0 SLO to and from\
+            \ SAML IdPs. PingOne sends asynchronous OIDC and WS-Federation logout\
+            \ messages first, followed by SAML 2.0 logout messages."
+          type: boolean
+        enableAltOidcPostLogoutUriValidation:
+          description: "When set to `true`, enables validation of the `post_logout_redirect_uri`\
+            \ parameter for Post Signoff (Cross-Protocol) against the values for the\
+            \ `postLogoutRedirectUris` property. This is applicable only when the\
+            \ request does not include the `id_token_hint` parameter or includes one,\
+            \ but without a valid ID token as its value. When enabled, PingOne uses\
+            \ these redirect URIs instead of the application's signoff URLs. Note\
+            \ that when cross-protocol logout is enabled, this setting is automatically\
+            \ enabled and can't be disabled."
+          type: boolean
+        postLogoutRedirectUris:
+          description: "The URLs that the browser can be redirected to after logout.\
+            \ Each entry must be an absolute URL, and cannot contain a fragment component.\
+            \ Case-insensitive matching is used to determine whether the URI in the\
+            \ request is allowed. Wildcards are not accepted. PingOne always validates\
+            \ `post_logout_redirect_uri` values against this list for requests sent\
+            \ to `/as/signoff` and `/saml20/startslo`. If there is no match, PingOne\
+            \ aborts the logout requests. If `enableAltOidcPostLogoutUriValidation`\
+            \ is enabled, the `post_logout_redirect_uri` value must match one of these\
+            \ URLs exactly when the OIDC RP-initiated request does not include the\
+            \ `id_token_hint` parameter or includes one without a valid ID token as\
+            \ its value, and the request includes the `post_logout_redirect_uri` parameter.\
+            \ For WS-Federation sign-off requests to `/wsf/prp/<appId>`, PingOne always\
+            \ validates the `wreply` value against this list. If there is no match,\
+            \ PingOne aborts the logout requests."
+          items:
+            type: string
+          type: array
+      required:
+      - enableAltOidcPostLogoutUriValidation
+      - enableCrossProtocolSLO
+      type: object
     LocaleTranslation:
       example:
         translatedText: translatedText
@@ -49374,8 +49618,8 @@ components:
         id: id
       properties:
         id:
-          description: "id\tA array that specifies the IDs of the scopes associated\
-            \ with this grant. This is a required property."
+          description: An array that specifies the IDs of the scopes associated with
+            this grant. This is a required property.
           type: string
       required:
       - id

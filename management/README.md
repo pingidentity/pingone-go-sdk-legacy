@@ -280,6 +280,8 @@ Class | Method | HTTP request | Description
 *LinkedAccountsApi* | [**EnvironmentsEnvironmentIDUsersUserIDLinkedAccountsGet**](docs/LinkedAccountsApi.md#environmentsenvironmentidusersuseridlinkedaccountsget) | **Get** /environments/{environmentID}/users/{userID}/linkedAccounts | READ Linked Accounts
 *LinkedAccountsApi* | [**EnvironmentsEnvironmentIDUsersUserIDLinkedAccountsLinkedAccountIDDelete**](docs/LinkedAccountsApi.md#environmentsenvironmentidusersuseridlinkedaccountslinkedaccountiddelete) | **Delete** /environments/{environmentID}/users/{userID}/linkedAccounts/{linkedAccountID} | DELETE Linked Account
 *LinkedAccountsApi* | [**EnvironmentsEnvironmentIDUsersUserIDLinkedAccountsLinkedAccountIDGet**](docs/LinkedAccountsApi.md#environmentsenvironmentidusersuseridlinkedaccountslinkedaccountidget) | **Get** /environments/{environmentID}/users/{userID}/linkedAccounts/{linkedAccountID} | READ One Linked Account
+*LogoutSettingsApi* | [**ReadLogoutSettings**](docs/LogoutSettingsApi.md#readlogoutsettings) | **Get** /environments/{environmentID}/logoutSettings | READ Logout Settings
+*LogoutSettingsApi* | [**UpdateLogoutSettings**](docs/LogoutSettingsApi.md#updatelogoutsettings) | **Put** /environments/{environmentID}/logoutSettings | UPDATE Logout Settings
 *MFAPairingKeysApi* | [**EnvironmentsEnvironmentIDUsersUserIDPairingKeysPairingKeyIDDelete**](docs/MFAPairingKeysApi.md#environmentsenvironmentidusersuseridpairingkeyspairingkeyiddelete) | **Delete** /environments/{environmentID}/users/{userID}/pairingKeys/{pairingKeyID} | DELETE MFA Pairing Key
 *MFAPairingKeysApi* | [**EnvironmentsEnvironmentIDUsersUserIDPairingKeysPairingKeyIDGet**](docs/MFAPairingKeysApi.md#environmentsenvironmentidusersuseridpairingkeyspairingkeyidget) | **Get** /environments/{environmentID}/users/{userID}/pairingKeys/{pairingKeyID} | READ One MFA Pairing Key
 *MFAPairingKeysApi* | [**EnvironmentsEnvironmentIDUsersUserIDPairingKeysPost**](docs/MFAPairingKeysApi.md#environmentsenvironmentidusersuseridpairingkeyspost) | **Post** /environments/{environmentID}/users/{userID}/pairingKeys | CREATE MFA Pairing Key
@@ -905,6 +907,7 @@ Class | Method | HTTP request | Description
  - [LicenseVerify](docs/LicenseVerify.md)
  - [LinksHATEOASValue](docs/LinksHATEOASValue.md)
  - [LocaleTranslation](docs/LocaleTranslation.md)
+ - [LogoutSettings](docs/LogoutSettings.md)
  - [NotificationsPolicy](docs/NotificationsPolicy.md)
  - [NotificationsPolicyCooldownConfiguration](docs/NotificationsPolicyCooldownConfiguration.md)
  - [NotificationsPolicyCooldownConfigurationMethod](docs/NotificationsPolicyCooldownConfigurationMethod.md)

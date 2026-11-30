@@ -5,7 +5,7 @@
 Name | Type | Description | Notes
 ------------ | ------------- | ------------- | -------------
 **Links** | Pointer to [**map[string]LinksHATEOASValue**](LinksHATEOASValue.md) |  | [optional] [readonly] 
-**DataRetention** | Pointer to [**RiskSettingsDataRetention**](RiskSettingsDataRetention.md) |  | [optional] 
+**DataRetention** | [**RiskSettingsDataRetention**](RiskSettingsDataRetention.md) |  | 
 **Environment** | Pointer to [**ObjectEnvironment**](ObjectEnvironment.md) |  | [optional] 
 **UpdatedAt** | Pointer to **time.Time** | The date and time the Protect settings were last updated (format ISO-8061). | [optional] [readonly] 
 
@@ -13,7 +13,7 @@ Name | Type | Description | Notes
 
 ### NewRiskSettings
 
-`func NewRiskSettings() *RiskSettings`
+`func NewRiskSettings(dataRetention RiskSettingsDataRetention, ) *RiskSettings`
 
 NewRiskSettings instantiates a new RiskSettings object
 This constructor will assign default values to properties that have it defined,
@@ -72,11 +72,6 @@ and a boolean to check if the value has been set.
 
 SetDataRetention sets DataRetention field to given value.
 
-### HasDataRetention
-
-`func (o *RiskSettings) HasDataRetention() bool`
-
-HasDataRetention returns a boolean if a field has been set.
 
 ### GetEnvironment
 
