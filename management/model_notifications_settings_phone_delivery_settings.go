@@ -66,6 +66,10 @@ func (dst *NotificationsSettingsPhoneDeliverySettings) UnmarshalJSON(data []byte
 		if err := json.Unmarshal(data, &dst.NotificationsSettingsPhoneDeliverySettingsCustom); err != nil {
 			return err
 		}
+	case ENUMNOTIFICATIONSSETTINGSPHONEDELIVERYSETTINGSPROVIDER_TWILIO_VERIFY:
+		if err := json.Unmarshal(data, &dst.NotificationsSettingsPhoneDeliverySettingsTwilioSyniverse); err != nil {
+			return err
+		}
 	default:
 		return fmt.Errorf("data failed to match schemas in oneOf(NotificationsSettingsPhoneDeliverySettings)")
 	}
