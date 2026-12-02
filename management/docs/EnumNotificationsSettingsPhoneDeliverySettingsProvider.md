@@ -9,6 +9,8 @@
 
 * `PROVIDER` (value: `"CUSTOM_PROVIDER"`)
 
+* `TWILIO_VERIFY` (value: `"CUSTOM_TWILIO_VERIFY"`)
+
 
 [[Back to Model list]](../README.md#documentation-for-models) [[Back to API list]](../README.md#documentation-for-api-endpoints) [[Back to README]](../README.md)
 

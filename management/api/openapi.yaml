@@ -38489,10 +38489,12 @@ components:
         `CUSTOM_TWILIO`: Specifies that your Twilio account is the SMS/voice provider.
         `CUSTOM_SYNIVERSE`: Specifies that your Syniverse account is the SMS/voice provider.
         `CUSTOM_PROVIDER`: Specifies a custom-defined SMS provider (excluding Twilio and Syniverse).
+        `CUSTOM_TWILIO_VERIFY`: Specifies that your Twilio account is the SMS/voice provider, using the Twilio Verify service.
       enum:
       - CUSTOM_TWILIO
       - CUSTOM_SYNIVERSE
       - CUSTOM_PROVIDER
+      - CUSTOM_TWILIO_VERIFY
       type: string
     EnumOrganizationType:
       description: "A string that specifies the organization type. If the organization\
@@ -45840,6 +45842,11 @@ components:
           authToken:
             description: The secret key of the Twilio or Syniverse account.
             format: password
+            type: string
+          verifyServiceId:
+            description: |
+              The Twilio Verify service ID.
+              Required when `provider=CUSTOM_TWILIO_VERIFY`.
             type: string
           numbers:
             items:

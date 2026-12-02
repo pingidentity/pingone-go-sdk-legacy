@@ -32,8 +32,10 @@ type NotificationsSettingsPhoneDeliverySettingsTwilioSyniverse struct {
 	// The public ID of the Twilio account. Relevant to Twilio only.
 	Sid string `json:"sid"`
 	// The secret key of the Twilio or Syniverse account.
-	AuthToken string                                                    `json:"authToken"`
-	Numbers   []NotificationsSettingsPhoneDeliverySettingsCustomNumbers `json:"numbers,omitempty"`
+	AuthToken string `json:"authToken"`
+	// The Twilio Verify service ID. Required when `provider=CUSTOM_TWILIO_VERIFY`.
+	VerifyServiceId *string                                                   `json:"verifyServiceId,omitempty"`
+	Numbers         []NotificationsSettingsPhoneDeliverySettingsCustomNumbers `json:"numbers,omitempty"`
 }
 
 // NewNotificationsSettingsPhoneDeliverySettingsTwilioSyniverse instantiates a new NotificationsSettingsPhoneDeliverySettingsTwilioSyniverse object
@@ -288,6 +290,38 @@ func (o *NotificationsSettingsPhoneDeliverySettingsTwilioSyniverse) SetAuthToken
 	o.AuthToken = v
 }
 
+// GetVerifyServiceId returns the VerifyServiceId field value if set, zero value otherwise.
+func (o *NotificationsSettingsPhoneDeliverySettingsTwilioSyniverse) GetVerifyServiceId() string {
+	if o == nil || IsNil(o.VerifyServiceId) {
+		var ret string
+		return ret
+	}
+	return *o.VerifyServiceId
+}
+
+// GetVerifyServiceIdOk returns a tuple with the VerifyServiceId field value if set, nil otherwise
+// and a boolean to check if the value has been set.
+func (o *NotificationsSettingsPhoneDeliverySettingsTwilioSyniverse) GetVerifyServiceIdOk() (*string, bool) {
+	if o == nil || IsNil(o.VerifyServiceId) {
+		return nil, false
+	}
+	return o.VerifyServiceId, true
+}
+
+// HasVerifyServiceId returns a boolean if a field has been set.
+func (o *NotificationsSettingsPhoneDeliverySettingsTwilioSyniverse) HasVerifyServiceId() bool {
+	if o != nil && !IsNil(o.VerifyServiceId) {
+		return true
+	}
+
+	return false
+}
+
+// SetVerifyServiceId gets a reference to the given string and assigns it to the VerifyServiceId field.
+func (o *NotificationsSettingsPhoneDeliverySettingsTwilioSyniverse) SetVerifyServiceId(v string) {
+	o.VerifyServiceId = &v
+}
+
 // GetNumbers returns the Numbers field value if set, zero value otherwise.
 func (o *NotificationsSettingsPhoneDeliverySettingsTwilioSyniverse) GetNumbers() []NotificationsSettingsPhoneDeliverySettingsCustomNumbers {
 	if o == nil || IsNil(o.Numbers) {
@@ -348,6 +382,9 @@ func (o NotificationsSettingsPhoneDeliverySettingsTwilioSyniverse) ToMap() (map[
 	}
 	toSerialize["sid"] = o.Sid
 	toSerialize["authToken"] = o.AuthToken
+	if !IsNil(o.VerifyServiceId) {
+		toSerialize["verifyServiceId"] = o.VerifyServiceId
+	}
 	if !IsNil(o.Numbers) {
 		toSerialize["numbers"] = o.Numbers
 	}
