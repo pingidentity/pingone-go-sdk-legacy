@@ -17,14 +17,22 @@ import (
 
 // NotificationsSettingsPhoneDeliverySettings - struct for NotificationsSettingsPhoneDeliverySettings
 type NotificationsSettingsPhoneDeliverySettings struct {
-	NotificationsSettingsPhoneDeliverySettingsCustom          *NotificationsSettingsPhoneDeliverySettingsCustom
-	NotificationsSettingsPhoneDeliverySettingsTwilioSyniverse *NotificationsSettingsPhoneDeliverySettingsTwilioSyniverse
+	NotificationsSettingsPhoneDeliverySettingsCustom            *NotificationsSettingsPhoneDeliverySettingsCustom
+	NotificationsSettingsPhoneDeliverySettingsSyniverseChannels *NotificationsSettingsPhoneDeliverySettingsSyniverseChannels
+	NotificationsSettingsPhoneDeliverySettingsTwilioSyniverse   *NotificationsSettingsPhoneDeliverySettingsTwilioSyniverse
 }
 
 // NotificationsSettingsPhoneDeliverySettingsCustomAsNotificationsSettingsPhoneDeliverySettings is a convenience function that returns NotificationsSettingsPhoneDeliverySettingsCustom wrapped in NotificationsSettingsPhoneDeliverySettings
 func NotificationsSettingsPhoneDeliverySettingsCustomAsNotificationsSettingsPhoneDeliverySettings(v *NotificationsSettingsPhoneDeliverySettingsCustom) NotificationsSettingsPhoneDeliverySettings {
 	return NotificationsSettingsPhoneDeliverySettings{
 		NotificationsSettingsPhoneDeliverySettingsCustom: v,
+	}
+}
+
+// NotificationsSettingsPhoneDeliverySettingsSyniverseChannelsAsNotificationsSettingsPhoneDeliverySettings is a convenience function that returns NotificationsSettingsPhoneDeliverySettingsSyniverseChannels wrapped in NotificationsSettingsPhoneDeliverySettings
+func NotificationsSettingsPhoneDeliverySettingsSyniverseChannelsAsNotificationsSettingsPhoneDeliverySettings(v *NotificationsSettingsPhoneDeliverySettingsSyniverseChannels) NotificationsSettingsPhoneDeliverySettings {
+	return NotificationsSettingsPhoneDeliverySettings{
+		NotificationsSettingsPhoneDeliverySettingsSyniverseChannels: v,
 	}
 }
 
@@ -45,6 +53,7 @@ func (dst *NotificationsSettingsPhoneDeliverySettings) UnmarshalJSON(data []byte
 	}
 
 	dst.NotificationsSettingsPhoneDeliverySettingsCustom = nil
+	dst.NotificationsSettingsPhoneDeliverySettingsSyniverseChannels = nil
 	dst.NotificationsSettingsPhoneDeliverySettingsTwilioSyniverse = nil
 
 	objProvider := common.GetProvider()
@@ -66,6 +75,14 @@ func (dst *NotificationsSettingsPhoneDeliverySettings) UnmarshalJSON(data []byte
 		if err := json.Unmarshal(data, &dst.NotificationsSettingsPhoneDeliverySettingsCustom); err != nil {
 			return err
 		}
+	case ENUMNOTIFICATIONSSETTINGSPHONEDELIVERYSETTINGSPROVIDER_SYNIVERSE_CHANNELS:
+		if err := json.Unmarshal(data, &dst.NotificationsSettingsPhoneDeliverySettingsSyniverseChannels); err != nil {
+			return err
+		}
+	case ENUMNOTIFICATIONSSETTINGSPHONEDELIVERYSETTINGSPROVIDER_TWILIO_VERIFY:
+		if err := json.Unmarshal(data, &dst.NotificationsSettingsPhoneDeliverySettingsTwilioSyniverse); err != nil {
+			return err
+		}
 	default:
 		return fmt.Errorf("data failed to match schemas in oneOf(NotificationsSettingsPhoneDeliverySettings)")
 	}
@@ -76,6 +93,10 @@ func (dst *NotificationsSettingsPhoneDeliverySettings) UnmarshalJSON(data []byte
 func (src NotificationsSettingsPhoneDeliverySettings) MarshalJSON() ([]byte, error) {
 	if src.NotificationsSettingsPhoneDeliverySettingsCustom != nil {
 		return json.Marshal(&src.NotificationsSettingsPhoneDeliverySettingsCustom)
+	}
+
+	if src.NotificationsSettingsPhoneDeliverySettingsSyniverseChannels != nil {
+		return json.Marshal(&src.NotificationsSettingsPhoneDeliverySettingsSyniverseChannels)
 	}
 
 	if src.NotificationsSettingsPhoneDeliverySettingsTwilioSyniverse != nil {
@@ -92,6 +113,10 @@ func (obj *NotificationsSettingsPhoneDeliverySettings) GetActualInstance() inter
 	}
 	if obj.NotificationsSettingsPhoneDeliverySettingsCustom != nil {
 		return obj.NotificationsSettingsPhoneDeliverySettingsCustom
+	}
+
+	if obj.NotificationsSettingsPhoneDeliverySettingsSyniverseChannels != nil {
+		return obj.NotificationsSettingsPhoneDeliverySettingsSyniverseChannels
 	}
 
 	if obj.NotificationsSettingsPhoneDeliverySettingsTwilioSyniverse != nil {
