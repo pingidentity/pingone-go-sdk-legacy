@@ -17,14 +17,30 @@ import (
 
 // NotificationsSettingsPhoneDeliverySettings - struct for NotificationsSettingsPhoneDeliverySettings
 type NotificationsSettingsPhoneDeliverySettings struct {
-	NotificationsSettingsPhoneDeliverySettingsCustom          *NotificationsSettingsPhoneDeliverySettingsCustom
-	NotificationsSettingsPhoneDeliverySettingsTwilioSyniverse *NotificationsSettingsPhoneDeliverySettingsTwilioSyniverse
+	NotificationsSettingsPhoneDeliverySettingsCustom                 *NotificationsSettingsPhoneDeliverySettingsCustom
+	NotificationsSettingsPhoneDeliverySettingsSyniverseChannels      *NotificationsSettingsPhoneDeliverySettingsSyniverseChannels
+	NotificationsSettingsPhoneDeliverySettingsTwilioMessagingService *NotificationsSettingsPhoneDeliverySettingsTwilioMessagingService
+	NotificationsSettingsPhoneDeliverySettingsTwilioSyniverse        *NotificationsSettingsPhoneDeliverySettingsTwilioSyniverse
 }
 
 // NotificationsSettingsPhoneDeliverySettingsCustomAsNotificationsSettingsPhoneDeliverySettings is a convenience function that returns NotificationsSettingsPhoneDeliverySettingsCustom wrapped in NotificationsSettingsPhoneDeliverySettings
 func NotificationsSettingsPhoneDeliverySettingsCustomAsNotificationsSettingsPhoneDeliverySettings(v *NotificationsSettingsPhoneDeliverySettingsCustom) NotificationsSettingsPhoneDeliverySettings {
 	return NotificationsSettingsPhoneDeliverySettings{
 		NotificationsSettingsPhoneDeliverySettingsCustom: v,
+	}
+}
+
+// NotificationsSettingsPhoneDeliverySettingsSyniverseChannelsAsNotificationsSettingsPhoneDeliverySettings is a convenience function that returns NotificationsSettingsPhoneDeliverySettingsSyniverseChannels wrapped in NotificationsSettingsPhoneDeliverySettings
+func NotificationsSettingsPhoneDeliverySettingsSyniverseChannelsAsNotificationsSettingsPhoneDeliverySettings(v *NotificationsSettingsPhoneDeliverySettingsSyniverseChannels) NotificationsSettingsPhoneDeliverySettings {
+	return NotificationsSettingsPhoneDeliverySettings{
+		NotificationsSettingsPhoneDeliverySettingsSyniverseChannels: v,
+	}
+}
+
+// NotificationsSettingsPhoneDeliverySettingsTwilioMessagingServiceAsNotificationsSettingsPhoneDeliverySettings is a convenience function that returns NotificationsSettingsPhoneDeliverySettingsTwilioMessagingService wrapped in NotificationsSettingsPhoneDeliverySettings
+func NotificationsSettingsPhoneDeliverySettingsTwilioMessagingServiceAsNotificationsSettingsPhoneDeliverySettings(v *NotificationsSettingsPhoneDeliverySettingsTwilioMessagingService) NotificationsSettingsPhoneDeliverySettings {
+	return NotificationsSettingsPhoneDeliverySettings{
+		NotificationsSettingsPhoneDeliverySettingsTwilioMessagingService: v,
 	}
 }
 
@@ -45,7 +61,9 @@ func (dst *NotificationsSettingsPhoneDeliverySettings) UnmarshalJSON(data []byte
 	}
 
 	dst.NotificationsSettingsPhoneDeliverySettingsCustom = nil
+	dst.NotificationsSettingsPhoneDeliverySettingsSyniverseChannels = nil
 	dst.NotificationsSettingsPhoneDeliverySettingsTwilioSyniverse = nil
+	dst.NotificationsSettingsPhoneDeliverySettingsTwilioMessagingService = nil
 
 	objProvider := common.GetProvider()
 
@@ -66,8 +84,16 @@ func (dst *NotificationsSettingsPhoneDeliverySettings) UnmarshalJSON(data []byte
 		if err := json.Unmarshal(data, &dst.NotificationsSettingsPhoneDeliverySettingsCustom); err != nil {
 			return err
 		}
+	case ENUMNOTIFICATIONSSETTINGSPHONEDELIVERYSETTINGSPROVIDER_SYNIVERSE_CHANNELS:
+		if err := json.Unmarshal(data, &dst.NotificationsSettingsPhoneDeliverySettingsSyniverseChannels); err != nil {
+			return err
+		}
 	case ENUMNOTIFICATIONSSETTINGSPHONEDELIVERYSETTINGSPROVIDER_TWILIO_VERIFY:
 		if err := json.Unmarshal(data, &dst.NotificationsSettingsPhoneDeliverySettingsTwilioSyniverse); err != nil {
+			return err
+		}
+	case ENUMNOTIFICATIONSSETTINGSPHONEDELIVERYSETTINGSPROVIDER_TWILIO_MESSAGING_SERVICE:
+		if err := json.Unmarshal(data, &dst.NotificationsSettingsPhoneDeliverySettingsTwilioMessagingService); err != nil {
 			return err
 		}
 	default:
@@ -80,6 +106,14 @@ func (dst *NotificationsSettingsPhoneDeliverySettings) UnmarshalJSON(data []byte
 func (src NotificationsSettingsPhoneDeliverySettings) MarshalJSON() ([]byte, error) {
 	if src.NotificationsSettingsPhoneDeliverySettingsCustom != nil {
 		return json.Marshal(&src.NotificationsSettingsPhoneDeliverySettingsCustom)
+	}
+
+	if src.NotificationsSettingsPhoneDeliverySettingsSyniverseChannels != nil {
+		return json.Marshal(&src.NotificationsSettingsPhoneDeliverySettingsSyniverseChannels)
+	}
+
+	if src.NotificationsSettingsPhoneDeliverySettingsTwilioMessagingService != nil {
+		return json.Marshal(&src.NotificationsSettingsPhoneDeliverySettingsTwilioMessagingService)
 	}
 
 	if src.NotificationsSettingsPhoneDeliverySettingsTwilioSyniverse != nil {
@@ -96,6 +130,14 @@ func (obj *NotificationsSettingsPhoneDeliverySettings) GetActualInstance() inter
 	}
 	if obj.NotificationsSettingsPhoneDeliverySettingsCustom != nil {
 		return obj.NotificationsSettingsPhoneDeliverySettingsCustom
+	}
+
+	if obj.NotificationsSettingsPhoneDeliverySettingsSyniverseChannels != nil {
+		return obj.NotificationsSettingsPhoneDeliverySettingsSyniverseChannels
+	}
+
+	if obj.NotificationsSettingsPhoneDeliverySettingsTwilioMessagingService != nil {
+		return obj.NotificationsSettingsPhoneDeliverySettingsTwilioMessagingService
 	}
 
 	if obj.NotificationsSettingsPhoneDeliverySettingsTwilioSyniverse != nil {
