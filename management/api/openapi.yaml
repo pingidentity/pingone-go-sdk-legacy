@@ -38488,13 +38488,17 @@ components:
         `PINGONE_TWILIO`: Specifies that Ping Identity's Twilio account is the SMS/voice provider.
         `CUSTOM_TWILIO`: Specifies that your Twilio account is the SMS/voice provider.
         `CUSTOM_SYNIVERSE`: Specifies that your Syniverse account is the SMS/voice provider.
+        `CUSTOM_SYNIVERSE_CHANNELS`: Specifies that your Syniverse account is the SMS/voice provider, using the channels defined in your Syniverse account.
         `CUSTOM_PROVIDER`: Specifies a custom-defined SMS provider (excluding Twilio and Syniverse).
         `CUSTOM_TWILIO_VERIFY`: Specifies that your Twilio account is the SMS/voice provider, using the Twilio Verify service.
+        `CUSTOM_TWILIO_MESSAGING_SERVICE`: Specifies that your Twilio account is the SMS provider, using a Twilio Messaging Service.
       enum:
       - CUSTOM_TWILIO
       - CUSTOM_SYNIVERSE
       - CUSTOM_PROVIDER
+      - CUSTOM_SYNIVERSE_CHANNELS
       - CUSTOM_TWILIO_VERIFY
+      - CUSTOM_TWILIO_MESSAGING_SERVICE
       type: string
     EnumOrganizationType:
       description: "A string that specifies the organization type. If the organization\
@@ -45690,7 +45694,9 @@ components:
     NotificationsSettingsPhoneDeliverySettings:
       oneOf:
       - $ref: '#/components/schemas/NotificationsSettingsPhoneDeliverySettingsCustom'
+      - $ref: '#/components/schemas/NotificationsSettingsPhoneDeliverySettingsSyniverseChannels'
       - $ref: '#/components/schemas/NotificationsSettingsPhoneDeliverySettingsTwilioSyniverse'
+      - $ref: '#/components/schemas/NotificationsSettingsPhoneDeliverySettingsTwilioMessagingService'
     NotificationsSettingsPhoneDeliverySettingsCommon:
       properties:
         _links:
@@ -45831,6 +45837,86 @@ components:
       - phoneNumberFormat
       - url
       type: object
+    NotificationsSettingsPhoneDeliverySettingsSyniverseChannels:
+      allOf:
+      - $ref: '#/components/schemas/NotificationsSettingsPhoneDeliverySettingsCommon'
+      - properties:
+          name:
+            description: The name you want to use for the Syniverse Channels provider.
+            type: string
+          authToken:
+            description: The secret key of the Syniverse account.
+            format: password
+            type: string
+          channels:
+            description: |
+              The channels defined in your Syniverse account. Returned when the Syniverse Channels sender is created. To select the channel used for sending notifications, send a PUT request that includes the full `channels` array with `selected` set to `true` for exactly one channel.
+            items:
+              $ref: '#/components/schemas/NotificationsSettingsPhoneDeliverySettingsSyniverseChannel'
+            type: array
+          deliveryConfigurationsExist:
+            description: Specifies whether your Syniverse account has a delivery configuration
+              (webhook) defined for your PingOne environment.
+            type: boolean
+          smsTopicSubscription:
+            $ref: '#/components/schemas/NotificationsSettingsPhoneDeliverySettingsSyniverseTopicSubscription'
+          voiceTopicSubscription:
+            $ref: '#/components/schemas/NotificationsSettingsPhoneDeliverySettingsSyniverseTopicSubscription'
+        required:
+        - authToken
+        - name
+        type: object
+    NotificationsSettingsPhoneDeliverySettingsSyniverseChannel:
+      properties:
+        id:
+          description: The Syniverse ID for the channel.
+          type: string
+        name:
+          description: The name of the channel.
+          type: string
+        priority:
+          description: The priority set for the channel in the Syniverse account.
+          type: string
+        capabilities:
+          description: |
+            The capabilities defined for the channel in the Syniverse account.  The API validates these values against the phone delivery capabilities (`SMS`, `VOICE`) and rejects unknown values.
+          items:
+            $ref: '#/components/schemas/EnumNotificationsSettingsPhoneDeliverySettingsCustomNumbersCapability'
+          type: array
+        available:
+          description: Specifies whether the channel is still available in the Syniverse
+            account.
+          type: boolean
+        createdAt:
+          description: The time the channel was created.
+          format: date-time
+          type: string
+        selected:
+          description: Specifies whether the channel is selected by the admin for
+            sending messages. Only one channel per Syniverse Channels sender can be
+            selected.
+          type: boolean
+      required:
+      - available
+      - createdAt
+      - id
+      - name
+      - priority
+      - selected
+      type: object
+    NotificationsSettingsPhoneDeliverySettingsSyniverseTopicSubscription:
+      properties:
+        subscribed:
+          description: Specifies whether the webhook includes a subscription for the
+            topic.
+          type: boolean
+        startDateStr:
+          description: The start date of the subscription.
+          type: string
+      required:
+      - startDateStr
+      - subscribed
+      type: object
     NotificationsSettingsPhoneDeliverySettingsTwilioSyniverse:
       allOf:
       - $ref: '#/components/schemas/NotificationsSettingsPhoneDeliverySettingsCommon'
@@ -45857,6 +45943,50 @@ components:
         - authToken
         - sid
         type: object
+    NotificationsSettingsPhoneDeliverySettingsTwilioMessagingService:
+      allOf:
+      - $ref: '#/components/schemas/NotificationsSettingsPhoneDeliverySettingsCommon'
+      - properties:
+          name:
+            description: The name of the Twilio Messaging Service sender.
+            type: string
+          sid:
+            description: The public ID of the Twilio account.
+            type: string
+          authToken:
+            description: The secret key of the Twilio account.
+            format: password
+            type: string
+          messagingServices:
+            description: |
+              The messaging services defined in the Twilio account. Returned by the API after the sender is created.
+              On update, set `selected` to `true` for exactly one messaging service in the array; that service is used to send notifications.
+            items:
+              $ref: '#/components/schemas/NotificationsSettingsPhoneDeliverySettingsMessagingService'
+            type: array
+        required:
+        - authToken
+        - name
+        - sid
+        type: object
+    NotificationsSettingsPhoneDeliverySettingsMessagingService:
+      properties:
+        messagingServiceId:
+          description: The ID of the messaging service defined in the Twilio account.
+          type: string
+        name:
+          description: The name of the messaging service defined in the Twilio account.
+          type: string
+        selected:
+          description: Specifies whether the messaging service is selected by the
+            admin for sending messages. Only one messaging service in the array can
+            be selected.
+          type: boolean
+      required:
+      - messagingServiceId
+      - name
+      - selected
+      type: object
     ObjectApplication:
       example:
         id: id

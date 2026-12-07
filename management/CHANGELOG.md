@@ -4,6 +4,10 @@
 
 * **Bug fix** Added a `default: []` to the `postLogoutRedirectUris` property of the `LogoutSettings` data model to align with the API.
 
+* **Enhancement** Added `CUSTOM_SYNIVERSE_CHANNELS` to the `EnumNotificationsSettingsPhoneDeliverySettingsProvider` data type, and added the `NotificationsSettingsPhoneDeliverySettingsSyniverseChannels`, `NotificationsSettingsPhoneDeliverySettingsSyniverseChannel`, and `NotificationsSettingsPhoneDeliverySettingsSyniverseTopicSubscription` data models to describe channels, delivery-config existence, and topic subscription metadata to align with the API.
+
+* **Enhancement** Added `CUSTOM_TWILIO_MESSAGING_SERVICE` to the `EnumNotificationsSettingsPhoneDeliverySettingsProvider` data type, and added the `NotificationsSettingsPhoneDeliverySettingsMessagingService` and `NotificationsSettingsPhoneDeliverySettingsTwilioMessagingService` data models to support Twilio Messaging Service phone delivery configurations to align with the API.
+
 # v0.86.0 (2026-11-30)
 
 * **Enhancement** Added the `externalIdpAccountLinkingAttribute` property to the `IdentityProviderOIDC` and `IdentityProviderSAML` data models to align with the API.
