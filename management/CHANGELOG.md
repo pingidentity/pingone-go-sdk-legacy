@@ -1,3 +1,9 @@
+# v0.87.0 (2026-12-02)
+
+* **Enhancement** Added `CUSTOM_TWILIO_VERIFY` to the `EnumNotificationsSettingsPhoneDeliverySettingsProvider` data type, and added the `verifyServiceId` property to the `NotificationsSettingsPhoneDeliverySettingsTwilioSyniverse` data model to align with the API.
+
+* **Bug fix** Added a `default: []` to the `postLogoutRedirectUris` property of the `LogoutSettings` data model to align with the API.
+
 # v0.86.0 (2026-11-30)
 
 * **Enhancement** Added the `externalIdpAccountLinkingAttribute` property to the `IdentityProviderOIDC` and `IdentityProviderSAML` data models to align with the API.

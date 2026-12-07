@@ -12,6 +12,7 @@ Name | Type | Description | Notes
 **UpdatedAt** | Pointer to **time.Time** | The time the resource was last updated. | [optional] [readonly] 
 **Sid** | **string** | The public ID of the Twilio account. Relevant to Twilio only.  | 
 **AuthToken** | **string** | The secret key of the Twilio or Syniverse account. | 
+**VerifyServiceId** | Pointer to **string** | The Twilio Verify service ID. Required when &#x60;provider&#x3D;CUSTOM_TWILIO_VERIFY&#x60;.  | [optional] 
 **Numbers** | Pointer to [**[]NotificationsSettingsPhoneDeliverySettingsCustomNumbers**](NotificationsSettingsPhoneDeliverySettingsCustomNumbers.md) |  | [optional] 
 
 ## Methods
@@ -217,6 +218,31 @@ and a boolean to check if the value has been set.
 
 SetAuthToken sets AuthToken field to given value.
 
+
+### GetVerifyServiceId
+
+`func (o *NotificationsSettingsPhoneDeliverySettingsTwilioSyniverse) GetVerifyServiceId() string`
+
+GetVerifyServiceId returns the VerifyServiceId field if non-nil, zero value otherwise.
+
+### GetVerifyServiceIdOk
+
+`func (o *NotificationsSettingsPhoneDeliverySettingsTwilioSyniverse) GetVerifyServiceIdOk() (*string, bool)`
+
+GetVerifyServiceIdOk returns a tuple with the VerifyServiceId field if it's non-nil, zero value otherwise
+and a boolean to check if the value has been set.
+
+### SetVerifyServiceId
+
+`func (o *NotificationsSettingsPhoneDeliverySettingsTwilioSyniverse) SetVerifyServiceId(v string)`
+
+SetVerifyServiceId sets VerifyServiceId field to given value.
+
+### HasVerifyServiceId
+
+`func (o *NotificationsSettingsPhoneDeliverySettingsTwilioSyniverse) HasVerifyServiceId() bool`
+
+HasVerifyServiceId returns a boolean if a field has been set.
 
 ### GetNumbers
 
