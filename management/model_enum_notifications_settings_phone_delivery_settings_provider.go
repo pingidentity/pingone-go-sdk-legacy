@@ -15,15 +15,17 @@ import (
 	"fmt"
 )
 
-// EnumNotificationsSettingsPhoneDeliverySettingsProvider The ID of the provider of phone delivery service. Possible values: `PINGONE_TWILIO`: Specifies that Ping Identity's Twilio account is the SMS/voice provider. `CUSTOM_TWILIO`: Specifies that your Twilio account is the SMS/voice provider. `CUSTOM_SYNIVERSE`: Specifies that your Syniverse account is the SMS/voice provider. `CUSTOM_PROVIDER`: Specifies a custom-defined SMS provider (excluding Twilio and Syniverse). `CUSTOM_TWILIO_VERIFY`: Specifies that your Twilio account is the SMS/voice provider, using the Twilio Verify service.
+// EnumNotificationsSettingsPhoneDeliverySettingsProvider The ID of the provider of phone delivery service. Possible values: `PINGONE_TWILIO`: Specifies that Ping Identity's Twilio account is the SMS/voice provider. `CUSTOM_TWILIO`: Specifies that your Twilio account is the SMS/voice provider. `CUSTOM_SYNIVERSE`: Specifies that your Syniverse account is the SMS/voice provider. `CUSTOM_SYNIVERSE_CHANNELS`: Specifies that your Syniverse account is the SMS/voice provider, using the channels defined in your Syniverse account. `CUSTOM_PROVIDER`: Specifies a custom-defined SMS provider (excluding Twilio and Syniverse). `CUSTOM_TWILIO_VERIFY`: Specifies that your Twilio account is the SMS/voice provider, using the Twilio Verify service. `CUSTOM_TWILIO_MESSAGING_SERVICE`: Specifies that your Twilio account is the SMS provider, using a Twilio Messaging Service.
 type EnumNotificationsSettingsPhoneDeliverySettingsProvider string
 
 // List of EnumNotificationsSettingsPhoneDeliverySettingsProvider
 const (
-	ENUMNOTIFICATIONSSETTINGSPHONEDELIVERYSETTINGSPROVIDER_TWILIO        EnumNotificationsSettingsPhoneDeliverySettingsProvider = "CUSTOM_TWILIO"
-	ENUMNOTIFICATIONSSETTINGSPHONEDELIVERYSETTINGSPROVIDER_SYNIVERSE     EnumNotificationsSettingsPhoneDeliverySettingsProvider = "CUSTOM_SYNIVERSE"
-	ENUMNOTIFICATIONSSETTINGSPHONEDELIVERYSETTINGSPROVIDER_PROVIDER      EnumNotificationsSettingsPhoneDeliverySettingsProvider = "CUSTOM_PROVIDER"
-	ENUMNOTIFICATIONSSETTINGSPHONEDELIVERYSETTINGSPROVIDER_TWILIO_VERIFY EnumNotificationsSettingsPhoneDeliverySettingsProvider = "CUSTOM_TWILIO_VERIFY"
+	ENUMNOTIFICATIONSSETTINGSPHONEDELIVERYSETTINGSPROVIDER_TWILIO                   EnumNotificationsSettingsPhoneDeliverySettingsProvider = "CUSTOM_TWILIO"
+	ENUMNOTIFICATIONSSETTINGSPHONEDELIVERYSETTINGSPROVIDER_SYNIVERSE                EnumNotificationsSettingsPhoneDeliverySettingsProvider = "CUSTOM_SYNIVERSE"
+	ENUMNOTIFICATIONSSETTINGSPHONEDELIVERYSETTINGSPROVIDER_PROVIDER                 EnumNotificationsSettingsPhoneDeliverySettingsProvider = "CUSTOM_PROVIDER"
+	ENUMNOTIFICATIONSSETTINGSPHONEDELIVERYSETTINGSPROVIDER_SYNIVERSE_CHANNELS       EnumNotificationsSettingsPhoneDeliverySettingsProvider = "CUSTOM_SYNIVERSE_CHANNELS"
+	ENUMNOTIFICATIONSSETTINGSPHONEDELIVERYSETTINGSPROVIDER_TWILIO_VERIFY            EnumNotificationsSettingsPhoneDeliverySettingsProvider = "CUSTOM_TWILIO_VERIFY"
+	ENUMNOTIFICATIONSSETTINGSPHONEDELIVERYSETTINGSPROVIDER_TWILIO_MESSAGING_SERVICE EnumNotificationsSettingsPhoneDeliverySettingsProvider = "CUSTOM_TWILIO_MESSAGING_SERVICE"
 )
 
 // All allowed values of EnumNotificationsSettingsPhoneDeliverySettingsProvider enum
@@ -31,7 +33,9 @@ var AllowedEnumNotificationsSettingsPhoneDeliverySettingsProviderEnumValues = []
 	"CUSTOM_TWILIO",
 	"CUSTOM_SYNIVERSE",
 	"CUSTOM_PROVIDER",
+	"CUSTOM_SYNIVERSE_CHANNELS",
 	"CUSTOM_TWILIO_VERIFY",
+	"CUSTOM_TWILIO_MESSAGING_SERVICE",
 }
 
 func (v *EnumNotificationsSettingsPhoneDeliverySettingsProvider) UnmarshalJSON(src []byte) error {
