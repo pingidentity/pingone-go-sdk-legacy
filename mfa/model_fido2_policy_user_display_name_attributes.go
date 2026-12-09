@@ -21,6 +21,7 @@ var _ MappedNullable = &FIDO2PolicyUserDisplayNameAttributes{}
 type FIDO2PolicyUserDisplayNameAttributes struct {
 	// List of strings associated with the users's account that can be displayed during registration and authentication. Each object in the array is a name:value pair where the first part is \"name\" and the second is the name of the user attribute, for example, `{\"name\": \"username\"}`, `{\"name\": \"email\"}`. If you want to use the \"name\" attribute for the user, you must also specify the \"subAttributes\", which can be either the \"given\" and \"family\" user attributes or the \"formatted\" user attribute. For example, `{\"name\": “name”, “subAttributes”:[{“name”: “given”}, {“name”: “family”}]}, {\"name\": \"email\"}` or `{\"name\": “name”, “subAttributes”:[{“name”: “formatted”}]}, {\"name\": \"email\"}`. - The content of the list should reflect the preferred order. - If the first attribute is empty for the user, PingOne will continue through the list until a non-empty attribute is found. - You can specify any user attribute (including custom attributes) that meet the following criteria: attribute type must be String, validation cannot be set to enumerated values. - The array must contain the user attribute \"username\" - to ensure that there is at least one non-empty attribute. - You can have a maximum of six user attributes in the list.
 	Attributes []FIDO2PolicyUserDisplayNameAttributesAttributesInner `json:"attributes"`
+	Suffix     *EnumFIDO2UserDisplayNameAttributesSuffix             `json:"suffix,omitempty"`
 }
 
 // NewFIDO2PolicyUserDisplayNameAttributes instantiates a new FIDO2PolicyUserDisplayNameAttributes object
@@ -65,6 +66,38 @@ func (o *FIDO2PolicyUserDisplayNameAttributes) SetAttributes(v []FIDO2PolicyUser
 	o.Attributes = v
 }
 
+// GetSuffix returns the Suffix field value if set, zero value otherwise.
+func (o *FIDO2PolicyUserDisplayNameAttributes) GetSuffix() EnumFIDO2UserDisplayNameAttributesSuffix {
+	if o == nil || IsNil(o.Suffix) {
+		var ret EnumFIDO2UserDisplayNameAttributesSuffix
+		return ret
+	}
+	return *o.Suffix
+}
+
+// GetSuffixOk returns a tuple with the Suffix field value if set, nil otherwise
+// and a boolean to check if the value has been set.
+func (o *FIDO2PolicyUserDisplayNameAttributes) GetSuffixOk() (*EnumFIDO2UserDisplayNameAttributesSuffix, bool) {
+	if o == nil || IsNil(o.Suffix) {
+		return nil, false
+	}
+	return o.Suffix, true
+}
+
+// HasSuffix returns a boolean if a field has been set.
+func (o *FIDO2PolicyUserDisplayNameAttributes) HasSuffix() bool {
+	if o != nil && !IsNil(o.Suffix) {
+		return true
+	}
+
+	return false
+}
+
+// SetSuffix gets a reference to the given EnumFIDO2UserDisplayNameAttributesSuffix and assigns it to the Suffix field.
+func (o *FIDO2PolicyUserDisplayNameAttributes) SetSuffix(v EnumFIDO2UserDisplayNameAttributesSuffix) {
+	o.Suffix = &v
+}
+
 func (o FIDO2PolicyUserDisplayNameAttributes) MarshalJSON() ([]byte, error) {
 	toSerialize, err := o.ToMap()
 	if err != nil {
@@ -76,6 +109,9 @@ func (o FIDO2PolicyUserDisplayNameAttributes) MarshalJSON() ([]byte, error) {
 func (o FIDO2PolicyUserDisplayNameAttributes) ToMap() (map[string]interface{}, error) {
 	toSerialize := map[string]interface{}{}
 	toSerialize["attributes"] = o.Attributes
+	if !IsNil(o.Suffix) {
+		toSerialize["suffix"] = o.Suffix
+	}
 	return toSerialize, nil
 }
 

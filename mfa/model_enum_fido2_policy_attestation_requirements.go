@@ -15,19 +15,21 @@ import (
 	"fmt"
 )
 
-// EnumFIDO2PolicyAttestationRequirements Set to `DIRECT` if you want to require attestation. Set to `NONE` if you don't want to require attestation. If you set `attestationRequirements` to `NONE`, you should also set `mdsAuthenticatorsRequirements.option` to `NONE`.
+// EnumFIDO2PolicyAttestationRequirements Set to `DIRECT` if you want to require attestation. Set to `NONE` if you don't want to require attestation. If you set `attestationRequirements` to `NONE`, you should also set `mdsAuthenticatorsRequirements.option` to `NONE`. Set to `ENTERPRISE` if you want to require enterprise attestation to verify that the authenticator being used was provided by the organization.
 type EnumFIDO2PolicyAttestationRequirements string
 
 // List of EnumFIDO2PolicyAttestationRequirements
 const (
-	ENUMFIDO2POLICYATTESTATIONREQUIREMENTS_DIRECT EnumFIDO2PolicyAttestationRequirements = "DIRECT"
-	ENUMFIDO2POLICYATTESTATIONREQUIREMENTS_NONE   EnumFIDO2PolicyAttestationRequirements = "NONE"
+	ENUMFIDO2POLICYATTESTATIONREQUIREMENTS_DIRECT     EnumFIDO2PolicyAttestationRequirements = "DIRECT"
+	ENUMFIDO2POLICYATTESTATIONREQUIREMENTS_NONE       EnumFIDO2PolicyAttestationRequirements = "NONE"
+	ENUMFIDO2POLICYATTESTATIONREQUIREMENTS_ENTERPRISE EnumFIDO2PolicyAttestationRequirements = "ENTERPRISE"
 )
 
 // All allowed values of EnumFIDO2PolicyAttestationRequirements enum
 var AllowedEnumFIDO2PolicyAttestationRequirementsEnumValues = []EnumFIDO2PolicyAttestationRequirements{
 	"DIRECT",
 	"NONE",
+	"ENTERPRISE",
 }
 
 func (v *EnumFIDO2PolicyAttestationRequirements) UnmarshalJSON(src []byte) error {
