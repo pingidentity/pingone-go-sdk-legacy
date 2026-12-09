@@ -20,17 +20,17 @@ var _ MappedNullable = &FIDO2PolicyUserVerification{}
 // FIDO2PolicyUserVerification Used to control whether the user must perform a gesture (such as a public key credential, fingerprint scan, or a PIN code) when registering or authenticating with their FIDO device.
 type FIDO2PolicyUserVerification struct {
 	// Set to `true` if you want the device characteristics related to user verification to be checked again at each authentication attempt and not just once during registration. Set to `false` to have them checked only at registration.
-	EnforceDuringAuthentication bool                                  `json:"enforceDuringAuthentication"`
-	Option                      EnumFIDO2PolicyUserVerificationOption `json:"option"`
+	EnforceDuringAuthentication *bool                                      `json:"enforceDuringAuthentication,omitempty"`
+	Option                      EnumFIDO2PolicyUserVerificationOption      `json:"option"`
+	PinRequirement              *FIDO2PolicyUserVerificationPinRequirement `json:"pinRequirement,omitempty"`
 }
 
 // NewFIDO2PolicyUserVerification instantiates a new FIDO2PolicyUserVerification object
 // This constructor will assign default values to properties that have it defined,
 // and makes sure properties required by API are set, but the set of arguments
 // will change when the set of required properties is changed
-func NewFIDO2PolicyUserVerification(enforceDuringAuthentication bool, option EnumFIDO2PolicyUserVerificationOption) *FIDO2PolicyUserVerification {
+func NewFIDO2PolicyUserVerification(option EnumFIDO2PolicyUserVerificationOption) *FIDO2PolicyUserVerification {
 	this := FIDO2PolicyUserVerification{}
-	this.EnforceDuringAuthentication = enforceDuringAuthentication
 	this.Option = option
 	return &this
 }
@@ -43,28 +43,36 @@ func NewFIDO2PolicyUserVerificationWithDefaults() *FIDO2PolicyUserVerification {
 	return &this
 }
 
-// GetEnforceDuringAuthentication returns the EnforceDuringAuthentication field value
+// GetEnforceDuringAuthentication returns the EnforceDuringAuthentication field value if set, zero value otherwise.
 func (o *FIDO2PolicyUserVerification) GetEnforceDuringAuthentication() bool {
-	if o == nil {
+	if o == nil || IsNil(o.EnforceDuringAuthentication) {
 		var ret bool
 		return ret
 	}
-
-	return o.EnforceDuringAuthentication
+	return *o.EnforceDuringAuthentication
 }
 
-// GetEnforceDuringAuthenticationOk returns a tuple with the EnforceDuringAuthentication field value
+// GetEnforceDuringAuthenticationOk returns a tuple with the EnforceDuringAuthentication field value if set, nil otherwise
 // and a boolean to check if the value has been set.
 func (o *FIDO2PolicyUserVerification) GetEnforceDuringAuthenticationOk() (*bool, bool) {
-	if o == nil {
+	if o == nil || IsNil(o.EnforceDuringAuthentication) {
 		return nil, false
 	}
-	return &o.EnforceDuringAuthentication, true
+	return o.EnforceDuringAuthentication, true
 }
 
-// SetEnforceDuringAuthentication sets field value
+// HasEnforceDuringAuthentication returns a boolean if a field has been set.
+func (o *FIDO2PolicyUserVerification) HasEnforceDuringAuthentication() bool {
+	if o != nil && !IsNil(o.EnforceDuringAuthentication) {
+		return true
+	}
+
+	return false
+}
+
+// SetEnforceDuringAuthentication gets a reference to the given bool and assigns it to the EnforceDuringAuthentication field.
 func (o *FIDO2PolicyUserVerification) SetEnforceDuringAuthentication(v bool) {
-	o.EnforceDuringAuthentication = v
+	o.EnforceDuringAuthentication = &v
 }
 
 // GetOption returns the Option field value
@@ -91,6 +99,38 @@ func (o *FIDO2PolicyUserVerification) SetOption(v EnumFIDO2PolicyUserVerificatio
 	o.Option = v
 }
 
+// GetPinRequirement returns the PinRequirement field value if set, zero value otherwise.
+func (o *FIDO2PolicyUserVerification) GetPinRequirement() FIDO2PolicyUserVerificationPinRequirement {
+	if o == nil || IsNil(o.PinRequirement) {
+		var ret FIDO2PolicyUserVerificationPinRequirement
+		return ret
+	}
+	return *o.PinRequirement
+}
+
+// GetPinRequirementOk returns a tuple with the PinRequirement field value if set, nil otherwise
+// and a boolean to check if the value has been set.
+func (o *FIDO2PolicyUserVerification) GetPinRequirementOk() (*FIDO2PolicyUserVerificationPinRequirement, bool) {
+	if o == nil || IsNil(o.PinRequirement) {
+		return nil, false
+	}
+	return o.PinRequirement, true
+}
+
+// HasPinRequirement returns a boolean if a field has been set.
+func (o *FIDO2PolicyUserVerification) HasPinRequirement() bool {
+	if o != nil && !IsNil(o.PinRequirement) {
+		return true
+	}
+
+	return false
+}
+
+// SetPinRequirement gets a reference to the given FIDO2PolicyUserVerificationPinRequirement and assigns it to the PinRequirement field.
+func (o *FIDO2PolicyUserVerification) SetPinRequirement(v FIDO2PolicyUserVerificationPinRequirement) {
+	o.PinRequirement = &v
+}
+
 func (o FIDO2PolicyUserVerification) MarshalJSON() ([]byte, error) {
 	toSerialize, err := o.ToMap()
 	if err != nil {
@@ -101,8 +141,13 @@ func (o FIDO2PolicyUserVerification) MarshalJSON() ([]byte, error) {
 
 func (o FIDO2PolicyUserVerification) ToMap() (map[string]interface{}, error) {
 	toSerialize := map[string]interface{}{}
-	toSerialize["enforceDuringAuthentication"] = o.EnforceDuringAuthentication
+	if !IsNil(o.EnforceDuringAuthentication) {
+		toSerialize["enforceDuringAuthentication"] = o.EnforceDuringAuthentication
+	}
 	toSerialize["option"] = o.Option
+	if !IsNil(o.PinRequirement) {
+		toSerialize["pinRequirement"] = o.PinRequirement
+	}
 	return toSerialize, nil
 }
 

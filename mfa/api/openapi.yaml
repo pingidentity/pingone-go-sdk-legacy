@@ -4431,7 +4431,7 @@ components:
       type: object
     EntityArray:
       example:
-        size: 1.4658129805029452
+        size: 5.962133916683182
         _links:
           key:
             href: https://openapi-generator.tech
@@ -4442,8 +4442,12 @@ components:
           fido2Policies:
           - authenticatorAttachment: null
             userVerification:
+              pinRequirement:
+                minLength: 6
+                option: null
               enforceDuringAuthentication: true
               option: null
+            aggregateDevices: true
             _links:
               key:
                 href: https://openapi-generator.tech
@@ -4457,13 +4461,17 @@ components:
                 subAttributes:
                 - name: name
                 - name: name
+              suffix: null
             userPresenceTimeout:
               duration: 0
               timeUnit: null
             description: description
+            credentialMediation: null
             backupEligibility:
               allow: true
               enforceDuringAuthentication: true
+            eaUniqueIdentifierAttribute:
+              name: name
             mdsAuthenticatorsRequirements:
               enforceDuringAuthentication: true
               allowedAuthenticators:
@@ -4489,8 +4497,12 @@ components:
             updatedAt: 2000-01-23T04:56:07.000+00:00
           - authenticatorAttachment: null
             userVerification:
+              pinRequirement:
+                minLength: 6
+                option: null
               enforceDuringAuthentication: true
               option: null
+            aggregateDevices: true
             _links:
               key:
                 href: https://openapi-generator.tech
@@ -4504,13 +4516,17 @@ components:
                 subAttributes:
                 - name: name
                 - name: name
+              suffix: null
             userPresenceTimeout:
               duration: 0
               timeUnit: null
             description: description
+            credentialMediation: null
             backupEligibility:
               allow: true
               enforceDuringAuthentication: true
+            eaUniqueIdentifierAttribute:
+              name: name
             mdsAuthenticatorsRequirements:
               enforceDuringAuthentication: true
               allowedAuthenticators:
@@ -4589,7 +4605,7 @@ components:
           deviceAuthenticationPolicies:
           - null
           - null
-        count: 6.027456183070403
+        count: 1.4658129805029452
       properties:
         _links:
           additionalProperties:
@@ -4629,14 +4645,23 @@ components:
       - DISCOURAGED
       - REQUIRED
       type: string
+    EnumFIDO2PolicyCredentialMediation:
+      description: |
+        Set to `CONDITIONAL` to allow automatic passkey creation when the required conditions are met. The default value is `OPTIONAL`. When `credentialMediation` is set to `CONDITIONAL`, `userVerification.option` should be set to `DISCOURAGED`.
+      enum:
+      - CONDITIONAL
+      - OPTIONAL
+      type: string
     EnumFIDO2PolicyAttestationRequirements:
       description: "Set to `DIRECT` if you want to require attestation. Set to `NONE`\
         \ if you don't want to require attestation. If you set `attestationRequirements`\
         \ to `NONE`, you should also set `mdsAuthenticatorsRequirements.option` to\
-        \ `NONE`."
+        \ `NONE`. Set to `ENTERPRISE` if you want to require enterprise attestation\
+        \ to verify that the authenticator being used was provided by the organization."
       enum:
       - DIRECT
       - NONE
+      - ENTERPRISE
       type: string
     EnumFIDO2PolicyAuthenticatorAttachment:
       description: |
@@ -4675,6 +4700,19 @@ components:
       - CERTIFIED
       - SPECIFIC
       type: string
+    EnumFIDO2PolicyPinRequirementOption:
+      description: |
+        Can take any of the following values:
+        - `DISABLED` - PIN code length is not checked.
+        - `ENABLED` - For devices that return the PIN code length, the code is checked to verify that it meets the minimum length you specified. For devices that don't return PIN code length, authentication fails.
+        - `OPTIONAL` - For devices that return the PIN code length, the code is checked to verify that it meets the minimum length you specified. For devices that don't return PIN code length, the check is not carried out.
+
+        When `userVerification.option` is `DISCOURAGED`, this parameter must be `DISABLED` (or the `pinRequirement` object omitted), as PIN code checking is a form of user verification; otherwise the request fails with 400 `INVALID_VALUE`.
+      enum:
+      - DISABLED
+      - ENABLED
+      - OPTIONAL
+      type: string
     EnumFIDO2PolicyUserVerificationOption:
       description: |
         Can be one of the following values:
@@ -4692,6 +4730,17 @@ components:
       - SECURITY_KEY
       - CLIENT_DEVICE
       - HYBRID
+      type: string
+    EnumFIDO2UserDisplayNameAttributesSuffix:
+      description: "Include `userDisplayNameAttributes.suffix` in the request if you\
+        \ would like to include the PingOne environment name and/or the PingOne organization\
+        \ name in the popup window that is displayed when a user adds a passkey as\
+        \ an authentication method. The possible values are `ENV_NAME`, `ORG_NAME`,\
+        \ `ORG_NAME_AND_ENV_NAME`."
+      enum:
+      - ENV_NAME
+      - ORG_NAME
+      - ORG_NAME_AND_ENV_NAME
       type: string
     EnumPingIDApplicationType:
       description: Value must be set to `pingIdAppConfig`.
@@ -4886,8 +4935,12 @@ components:
       example:
         authenticatorAttachment: null
         userVerification:
+          pinRequirement:
+            minLength: 6
+            option: null
           enforceDuringAuthentication: true
           option: null
+        aggregateDevices: true
         _links:
           key:
             href: https://openapi-generator.tech
@@ -4901,13 +4954,17 @@ components:
             subAttributes:
             - name: name
             - name: name
+          suffix: null
         userPresenceTimeout:
           duration: 0
           timeUnit: null
         description: description
+        credentialMediation: null
         backupEligibility:
           allow: true
           enforceDuringAuthentication: true
+        eaUniqueIdentifierAttribute:
+          name: name
         mdsAuthenticatorsRequirements:
           enforceDuringAuthentication: true
           allowedAuthenticators:
@@ -4953,10 +5010,19 @@ components:
           format: date-time
           readOnly: true
           type: string
+        aggregateDevices:
+          description: "By default, when the user is presented with a list of available\
+            \ authentication methods, each paired FIDO2 device is displayed separately.\
+            \ If you prefer to have only one generic FIDO2 option displayed in the\
+            \ list, set `aggregateDevices` to `true`. The text displayed for the single\
+            \ option will be the value of the parameter `deviceDisplayName`."
+          type: boolean
         attestationRequirements:
           $ref: '#/components/schemas/EnumFIDO2PolicyAttestationRequirements'
         authenticatorAttachment:
           $ref: '#/components/schemas/EnumFIDO2PolicyAuthenticatorAttachment'
+        credentialMediation:
+          $ref: '#/components/schemas/EnumFIDO2PolicyCredentialMediation'
         backupEligibility:
           $ref: '#/components/schemas/FIDO2Policy_backupEligibility'
         default:
@@ -4990,6 +5056,8 @@ components:
           type: string
         discoverableCredentials:
           $ref: '#/components/schemas/EnumFIDO2PolicyDiscoverableCredentials'
+        eaUniqueIdentifierAttribute:
+          $ref: '#/components/schemas/FIDO2Policy_eaUniqueIdentifierAttribute'
         mdsAuthenticatorsRequirements:
           $ref: '#/components/schemas/FIDO2Policy_mdsAuthenticatorsRequirements'
         name:
@@ -5773,8 +5841,12 @@ components:
         fido2Policies:
         - authenticatorAttachment: null
           userVerification:
+            pinRequirement:
+              minLength: 6
+              option: null
             enforceDuringAuthentication: true
             option: null
+          aggregateDevices: true
           _links:
             key:
               href: https://openapi-generator.tech
@@ -5788,13 +5860,17 @@ components:
               subAttributes:
               - name: name
               - name: name
+            suffix: null
           userPresenceTimeout:
             duration: 0
             timeUnit: null
           description: description
+          credentialMediation: null
           backupEligibility:
             allow: true
             enforceDuringAuthentication: true
+          eaUniqueIdentifierAttribute:
+            name: name
           mdsAuthenticatorsRequirements:
             enforceDuringAuthentication: true
             allowedAuthenticators:
@@ -5820,8 +5896,12 @@ components:
           updatedAt: 2000-01-23T04:56:07.000+00:00
         - authenticatorAttachment: null
           userVerification:
+            pinRequirement:
+              minLength: 6
+              option: null
             enforceDuringAuthentication: true
             option: null
+          aggregateDevices: true
           _links:
             key:
               href: https://openapi-generator.tech
@@ -5835,13 +5915,17 @@ components:
               subAttributes:
               - name: name
               - name: name
+            suffix: null
           userPresenceTimeout:
             duration: 0
             timeUnit: null
           description: description
+          credentialMediation: null
           backupEligibility:
             allow: true
             enforceDuringAuthentication: true
+          eaUniqueIdentifierAttribute:
+            name: name
           mdsAuthenticatorsRequirements:
             enforceDuringAuthentication: true
             allowedAuthenticators:
@@ -5975,6 +6059,21 @@ components:
       - allow
       - enforceDuringAuthentication
       type: object
+    FIDO2Policy_eaUniqueIdentifierAttribute:
+      description: Used with `attestationRequirements` set to `ENTERPRISE` to add
+        an additional layer of security by matching the authenticator's identifier
+        against a PingOne custom user attribute.
+      example:
+        name: name
+      properties:
+        name:
+          description: "The name of a single-value string custom attribute that already\
+            \ exists in the PingOne environment, representing the unique identifier\
+            \ for the authenticator. If you include this field when creating the FIDO\
+            \ policy, a user's authenticator will be registered only if its identifier\
+            \ matches the value of the custom attribute."
+          type: string
+      type: object
     FIDO2Policy_mdsAuthenticatorsRequirements_allowedAuthenticators_inner:
       example:
         id: id
@@ -6054,6 +6153,7 @@ components:
           subAttributes:
           - name: name
           - name: name
+        suffix: null
       properties:
         attributes:
           description: |
@@ -6066,6 +6166,8 @@ components:
           items:
             $ref: '#/components/schemas/FIDO2Policy_userDisplayNameAttributes_attributes_inner'
           type: array
+        suffix:
+          $ref: '#/components/schemas/EnumFIDO2UserDisplayNameAttributesSuffix'
       required:
       - attributes
       type: object
@@ -6087,11 +6189,30 @@ components:
         timeUnit:
           $ref: '#/components/schemas/EnumTimeUnit'
       type: object
+    FIDO2Policy_userVerification_pinRequirement:
+      description: Include the `pinRequirement` object if you want to set a minimum
+        PIN code length for devices.
+      example:
+        minLength: 6
+        option: null
+      properties:
+        minLength:
+          description: "When `pinRequirement.option` is set to `ENABLED` or `OPTIONAL`,\
+            \ use `minLength` to specify the minimum PIN code length that you require."
+          type: integer
+        option:
+          $ref: '#/components/schemas/EnumFIDO2PolicyPinRequirementOption'
+      required:
+      - option
+      type: object
     FIDO2Policy_userVerification:
       description: "Used to control whether the user must perform a gesture (such\
         \ as a public key credential, fingerprint scan, or a PIN code) when registering\
         \ or authenticating with their FIDO device."
       example:
+        pinRequirement:
+          minLength: 6
+          option: null
         enforceDuringAuthentication: true
         option: null
       properties:
@@ -6103,8 +6224,9 @@ components:
           type: boolean
         option:
           $ref: '#/components/schemas/EnumFIDO2PolicyUserVerificationOption'
+        pinRequirement:
+          $ref: '#/components/schemas/FIDO2Policy_userVerification_pinRequirement'
       required:
-      - enforceDuringAuthentication
       - option
       type: object
     MFASettings_authentication:

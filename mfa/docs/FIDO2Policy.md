@@ -9,14 +9,17 @@ Name | Type | Description | Notes
 **Environment** | Pointer to [**ObjectEnvironment**](ObjectEnvironment.md) |  | [optional] 
 **CreatedAt** | Pointer to **time.Time** | The time the resource was created. | [optional] [readonly] 
 **UpdatedAt** | Pointer to **time.Time** | The time the resource was last updated. | [optional] [readonly] 
+**AggregateDevices** | Pointer to **bool** | By default, when the user is presented with a list of available authentication methods, each paired FIDO2 device is displayed separately. If you prefer to have only one generic FIDO2 option displayed in the list, set &#x60;aggregateDevices&#x60; to &#x60;true&#x60;. The text displayed for the single option will be the value of the parameter &#x60;deviceDisplayName&#x60;. | [optional] 
 **AttestationRequirements** | [**EnumFIDO2PolicyAttestationRequirements**](EnumFIDO2PolicyAttestationRequirements.md) |  | 
 **AuthenticatorAttachment** | [**EnumFIDO2PolicyAuthenticatorAttachment**](EnumFIDO2PolicyAuthenticatorAttachment.md) |  | 
+**CredentialMediation** | Pointer to [**EnumFIDO2PolicyCredentialMediation**](EnumFIDO2PolicyCredentialMediation.md) |  | [optional] 
 **BackupEligibility** | [**FIDO2PolicyBackupEligibility**](FIDO2PolicyBackupEligibility.md) |  | 
 **Default** | Pointer to **bool** | Whether this policy should serve as the default FIDO policy. | [optional] 
 **Description** | Pointer to **string** | Description of the FIDO policy. | [optional] 
 **DeviceAuthenticationPolicies** | Pointer to **[]string** | The device authentication policies that use the relevant FIDO policy. If you include the parameter &#x60;expand&#x3D;deviceAuthenticationPolicies&#x60; in the URL of the request, this array is included in the response when reading FIDO policies. Each object in the array contains the ID and the name of the device authentication policy. | [optional] [readonly] 
 **DeviceDisplayName** | **string** | The name to display for the device in registration and authentication windows. Can be up to 100 characters. If you want to use translatable text, you can use any of the keys listed on the *FIDO Policy* page of the *Self-Service* module and the *Sign On Policy* module. The value of the parameter should include only the part of the key name that comes after the module name, for example, &#x60;fidoPolicy.deviceDisplayName01&#x60; or &#x60;fidoPolicy.deviceDisplayName07&#x60;. See the pages in the UI for the full list of keys. For more information on translatable keys, see [Modifying translatable keys](https://docs.pingidentity.com/access/sources/dita/topic?category&#x3D;p1&amp;resourceid&#x3D;pingone_modifying_translatable_keys) in the PingOne documentation. | 
 **DiscoverableCredentials** | [**EnumFIDO2PolicyDiscoverableCredentials**](EnumFIDO2PolicyDiscoverableCredentials.md) |  | 
+**EaUniqueIdentifierAttribute** | Pointer to [**FIDO2PolicyEaUniqueIdentifierAttribute**](FIDO2PolicyEaUniqueIdentifierAttribute.md) |  | [optional] 
 **MdsAuthenticatorsRequirements** | [**FIDO2PolicyMdsAuthenticatorsRequirements**](FIDO2PolicyMdsAuthenticatorsRequirements.md) |  | 
 **Name** | **string** | The name to use for the FIDO policy. Can be up to 256 characters. | 
 **PublicKeyCredentialHints** | Pointer to [**[]EnumFIDO2PublicKeyCredentialHint**](EnumFIDO2PublicKeyCredentialHint.md) | The &#x60;publicKeyCredentialHints&#x60; array is used to indicate that you want to provide public key credential hints to the browser to help give priority to the authentication method that the user is most likely to use. You can include in the array one or more of the following values &#x60;SECURITY_KEY&#x60;, &#x60;CLIENT_DEVICE&#x60;, &#x60;HYBRID&#x60;. | [optional] 
@@ -169,6 +172,31 @@ SetUpdatedAt sets UpdatedAt field to given value.
 
 HasUpdatedAt returns a boolean if a field has been set.
 
+### GetAggregateDevices
+
+`func (o *FIDO2Policy) GetAggregateDevices() bool`
+
+GetAggregateDevices returns the AggregateDevices field if non-nil, zero value otherwise.
+
+### GetAggregateDevicesOk
+
+`func (o *FIDO2Policy) GetAggregateDevicesOk() (*bool, bool)`
+
+GetAggregateDevicesOk returns a tuple with the AggregateDevices field if it's non-nil, zero value otherwise
+and a boolean to check if the value has been set.
+
+### SetAggregateDevices
+
+`func (o *FIDO2Policy) SetAggregateDevices(v bool)`
+
+SetAggregateDevices sets AggregateDevices field to given value.
+
+### HasAggregateDevices
+
+`func (o *FIDO2Policy) HasAggregateDevices() bool`
+
+HasAggregateDevices returns a boolean if a field has been set.
+
 ### GetAttestationRequirements
 
 `func (o *FIDO2Policy) GetAttestationRequirements() EnumFIDO2PolicyAttestationRequirements`
@@ -208,6 +236,31 @@ and a boolean to check if the value has been set.
 
 SetAuthenticatorAttachment sets AuthenticatorAttachment field to given value.
 
+
+### GetCredentialMediation
+
+`func (o *FIDO2Policy) GetCredentialMediation() EnumFIDO2PolicyCredentialMediation`
+
+GetCredentialMediation returns the CredentialMediation field if non-nil, zero value otherwise.
+
+### GetCredentialMediationOk
+
+`func (o *FIDO2Policy) GetCredentialMediationOk() (*EnumFIDO2PolicyCredentialMediation, bool)`
+
+GetCredentialMediationOk returns a tuple with the CredentialMediation field if it's non-nil, zero value otherwise
+and a boolean to check if the value has been set.
+
+### SetCredentialMediation
+
+`func (o *FIDO2Policy) SetCredentialMediation(v EnumFIDO2PolicyCredentialMediation)`
+
+SetCredentialMediation sets CredentialMediation field to given value.
+
+### HasCredentialMediation
+
+`func (o *FIDO2Policy) HasCredentialMediation() bool`
+
+HasCredentialMediation returns a boolean if a field has been set.
 
 ### GetBackupEligibility
 
@@ -343,6 +396,31 @@ and a boolean to check if the value has been set.
 
 SetDiscoverableCredentials sets DiscoverableCredentials field to given value.
 
+
+### GetEaUniqueIdentifierAttribute
+
+`func (o *FIDO2Policy) GetEaUniqueIdentifierAttribute() FIDO2PolicyEaUniqueIdentifierAttribute`
+
+GetEaUniqueIdentifierAttribute returns the EaUniqueIdentifierAttribute field if non-nil, zero value otherwise.
+
+### GetEaUniqueIdentifierAttributeOk
+
+`func (o *FIDO2Policy) GetEaUniqueIdentifierAttributeOk() (*FIDO2PolicyEaUniqueIdentifierAttribute, bool)`
+
+GetEaUniqueIdentifierAttributeOk returns a tuple with the EaUniqueIdentifierAttribute field if it's non-nil, zero value otherwise
+and a boolean to check if the value has been set.
+
+### SetEaUniqueIdentifierAttribute
+
+`func (o *FIDO2Policy) SetEaUniqueIdentifierAttribute(v FIDO2PolicyEaUniqueIdentifierAttribute)`
+
+SetEaUniqueIdentifierAttribute sets EaUniqueIdentifierAttribute field to given value.
+
+### HasEaUniqueIdentifierAttribute
+
+`func (o *FIDO2Policy) HasEaUniqueIdentifierAttribute() bool`
+
+HasEaUniqueIdentifierAttribute returns a boolean if a field has been set.
 
 ### GetMdsAuthenticatorsRequirements
 

@@ -27,9 +27,12 @@ type FIDO2Policy struct {
 	// The time the resource was created.
 	CreatedAt *time.Time `json:"createdAt,omitempty"`
 	// The time the resource was last updated.
-	UpdatedAt               *time.Time                             `json:"updatedAt,omitempty"`
+	UpdatedAt *time.Time `json:"updatedAt,omitempty"`
+	// By default, when the user is presented with a list of available authentication methods, each paired FIDO2 device is displayed separately. If you prefer to have only one generic FIDO2 option displayed in the list, set `aggregateDevices` to `true`. The text displayed for the single option will be the value of the parameter `deviceDisplayName`.
+	AggregateDevices        *bool                                  `json:"aggregateDevices,omitempty"`
 	AttestationRequirements EnumFIDO2PolicyAttestationRequirements `json:"attestationRequirements"`
 	AuthenticatorAttachment EnumFIDO2PolicyAuthenticatorAttachment `json:"authenticatorAttachment"`
+	CredentialMediation     *EnumFIDO2PolicyCredentialMediation    `json:"credentialMediation,omitempty"`
 	BackupEligibility       FIDO2PolicyBackupEligibility           `json:"backupEligibility"`
 	// Whether this policy should serve as the default FIDO policy.
 	Default *bool `json:"default,omitempty"`
@@ -40,6 +43,7 @@ type FIDO2Policy struct {
 	// The name to display for the device in registration and authentication windows. Can be up to 100 characters. If you want to use translatable text, you can use any of the keys listed on the *FIDO Policy* page of the *Self-Service* module and the *Sign On Policy* module. The value of the parameter should include only the part of the key name that comes after the module name, for example, `fidoPolicy.deviceDisplayName01` or `fidoPolicy.deviceDisplayName07`. See the pages in the UI for the full list of keys. For more information on translatable keys, see [Modifying translatable keys](https://docs.pingidentity.com/access/sources/dita/topic?category=p1&resourceid=pingone_modifying_translatable_keys) in the PingOne documentation.
 	DeviceDisplayName             string                                   `json:"deviceDisplayName"`
 	DiscoverableCredentials       EnumFIDO2PolicyDiscoverableCredentials   `json:"discoverableCredentials"`
+	EaUniqueIdentifierAttribute   *FIDO2PolicyEaUniqueIdentifierAttribute  `json:"eaUniqueIdentifierAttribute,omitempty"`
 	MdsAuthenticatorsRequirements FIDO2PolicyMdsAuthenticatorsRequirements `json:"mdsAuthenticatorsRequirements"`
 	// The name to use for the FIDO policy. Can be up to 256 characters.
 	Name string `json:"name"`
@@ -239,6 +243,38 @@ func (o *FIDO2Policy) SetUpdatedAt(v time.Time) {
 	o.UpdatedAt = &v
 }
 
+// GetAggregateDevices returns the AggregateDevices field value if set, zero value otherwise.
+func (o *FIDO2Policy) GetAggregateDevices() bool {
+	if o == nil || IsNil(o.AggregateDevices) {
+		var ret bool
+		return ret
+	}
+	return *o.AggregateDevices
+}
+
+// GetAggregateDevicesOk returns a tuple with the AggregateDevices field value if set, nil otherwise
+// and a boolean to check if the value has been set.
+func (o *FIDO2Policy) GetAggregateDevicesOk() (*bool, bool) {
+	if o == nil || IsNil(o.AggregateDevices) {
+		return nil, false
+	}
+	return o.AggregateDevices, true
+}
+
+// HasAggregateDevices returns a boolean if a field has been set.
+func (o *FIDO2Policy) HasAggregateDevices() bool {
+	if o != nil && !IsNil(o.AggregateDevices) {
+		return true
+	}
+
+	return false
+}
+
+// SetAggregateDevices gets a reference to the given bool and assigns it to the AggregateDevices field.
+func (o *FIDO2Policy) SetAggregateDevices(v bool) {
+	o.AggregateDevices = &v
+}
+
 // GetAttestationRequirements returns the AttestationRequirements field value
 func (o *FIDO2Policy) GetAttestationRequirements() EnumFIDO2PolicyAttestationRequirements {
 	if o == nil {
@@ -285,6 +321,38 @@ func (o *FIDO2Policy) GetAuthenticatorAttachmentOk() (*EnumFIDO2PolicyAuthentica
 // SetAuthenticatorAttachment sets field value
 func (o *FIDO2Policy) SetAuthenticatorAttachment(v EnumFIDO2PolicyAuthenticatorAttachment) {
 	o.AuthenticatorAttachment = v
+}
+
+// GetCredentialMediation returns the CredentialMediation field value if set, zero value otherwise.
+func (o *FIDO2Policy) GetCredentialMediation() EnumFIDO2PolicyCredentialMediation {
+	if o == nil || IsNil(o.CredentialMediation) {
+		var ret EnumFIDO2PolicyCredentialMediation
+		return ret
+	}
+	return *o.CredentialMediation
+}
+
+// GetCredentialMediationOk returns a tuple with the CredentialMediation field value if set, nil otherwise
+// and a boolean to check if the value has been set.
+func (o *FIDO2Policy) GetCredentialMediationOk() (*EnumFIDO2PolicyCredentialMediation, bool) {
+	if o == nil || IsNil(o.CredentialMediation) {
+		return nil, false
+	}
+	return o.CredentialMediation, true
+}
+
+// HasCredentialMediation returns a boolean if a field has been set.
+func (o *FIDO2Policy) HasCredentialMediation() bool {
+	if o != nil && !IsNil(o.CredentialMediation) {
+		return true
+	}
+
+	return false
+}
+
+// SetCredentialMediation gets a reference to the given EnumFIDO2PolicyCredentialMediation and assigns it to the CredentialMediation field.
+func (o *FIDO2Policy) SetCredentialMediation(v EnumFIDO2PolicyCredentialMediation) {
+	o.CredentialMediation = &v
 }
 
 // GetBackupEligibility returns the BackupEligibility field value
@@ -453,6 +521,38 @@ func (o *FIDO2Policy) GetDiscoverableCredentialsOk() (*EnumFIDO2PolicyDiscoverab
 // SetDiscoverableCredentials sets field value
 func (o *FIDO2Policy) SetDiscoverableCredentials(v EnumFIDO2PolicyDiscoverableCredentials) {
 	o.DiscoverableCredentials = v
+}
+
+// GetEaUniqueIdentifierAttribute returns the EaUniqueIdentifierAttribute field value if set, zero value otherwise.
+func (o *FIDO2Policy) GetEaUniqueIdentifierAttribute() FIDO2PolicyEaUniqueIdentifierAttribute {
+	if o == nil || IsNil(o.EaUniqueIdentifierAttribute) {
+		var ret FIDO2PolicyEaUniqueIdentifierAttribute
+		return ret
+	}
+	return *o.EaUniqueIdentifierAttribute
+}
+
+// GetEaUniqueIdentifierAttributeOk returns a tuple with the EaUniqueIdentifierAttribute field value if set, nil otherwise
+// and a boolean to check if the value has been set.
+func (o *FIDO2Policy) GetEaUniqueIdentifierAttributeOk() (*FIDO2PolicyEaUniqueIdentifierAttribute, bool) {
+	if o == nil || IsNil(o.EaUniqueIdentifierAttribute) {
+		return nil, false
+	}
+	return o.EaUniqueIdentifierAttribute, true
+}
+
+// HasEaUniqueIdentifierAttribute returns a boolean if a field has been set.
+func (o *FIDO2Policy) HasEaUniqueIdentifierAttribute() bool {
+	if o != nil && !IsNil(o.EaUniqueIdentifierAttribute) {
+		return true
+	}
+
+	return false
+}
+
+// SetEaUniqueIdentifierAttribute gets a reference to the given FIDO2PolicyEaUniqueIdentifierAttribute and assigns it to the EaUniqueIdentifierAttribute field.
+func (o *FIDO2Policy) SetEaUniqueIdentifierAttribute(v FIDO2PolicyEaUniqueIdentifierAttribute) {
+	o.EaUniqueIdentifierAttribute = &v
 }
 
 // GetMdsAuthenticatorsRequirements returns the MdsAuthenticatorsRequirements field value
@@ -664,8 +764,14 @@ func (o FIDO2Policy) ToMap() (map[string]interface{}, error) {
 	if !IsNil(o.UpdatedAt) {
 		toSerialize["updatedAt"] = o.UpdatedAt
 	}
+	if !IsNil(o.AggregateDevices) {
+		toSerialize["aggregateDevices"] = o.AggregateDevices
+	}
 	toSerialize["attestationRequirements"] = o.AttestationRequirements
 	toSerialize["authenticatorAttachment"] = o.AuthenticatorAttachment
+	if !IsNil(o.CredentialMediation) {
+		toSerialize["credentialMediation"] = o.CredentialMediation
+	}
 	toSerialize["backupEligibility"] = o.BackupEligibility
 	if !IsNil(o.Default) {
 		toSerialize["default"] = o.Default
@@ -678,6 +784,9 @@ func (o FIDO2Policy) ToMap() (map[string]interface{}, error) {
 	}
 	toSerialize["deviceDisplayName"] = o.DeviceDisplayName
 	toSerialize["discoverableCredentials"] = o.DiscoverableCredentials
+	if !IsNil(o.EaUniqueIdentifierAttribute) {
+		toSerialize["eaUniqueIdentifierAttribute"] = o.EaUniqueIdentifierAttribute
+	}
 	toSerialize["mdsAuthenticatorsRequirements"] = o.MdsAuthenticatorsRequirements
 	toSerialize["name"] = o.Name
 	if !IsNil(o.PublicKeyCredentialHints) {
