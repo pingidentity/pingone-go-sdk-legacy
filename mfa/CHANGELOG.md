@@ -1,3 +1,9 @@
+# v0.29.0 (2026-12-09)
+
+* **Breaking change** `FIDO2PolicyUserVerification`'s `enforceDuringAuthentication` field is no longer required by the spec. `NewFIDO2PolicyUserVerification(...)` now takes only `option`; existing consumers must switch to the setter pattern `userVerification.SetEnforceDuringAuthentication(v)` after construction. The field is also now a pointer (`*bool`, `omitempty`) — SDK marshaling will omit it when unset. [#35](https://github.com/pingidentity/pingone-go-sdk-legacy/pull/35)
+* **Enhancement** Added new fields to the `FIDO2Policy` data model: `aggregateDevices`, `credentialMediation` (enum `CONDITIONAL`, `OPTIONAL`), `eaUniqueIdentifierAttribute` (object with `name`), `userDisplayNameAttributes.suffix` (enum `ENV_NAME`, `ORG_NAME`, `ORG_NAME_AND_ENV_NAME`), and `userVerification.pinRequirement` (object with `option` and `minLength`). [#35](https://github.com/pingidentity/pingone-go-sdk-legacy/pull/35)
+* **Enhancement** Added `ENTERPRISE` to the `attestationRequirements` enum. [#35](https://github.com/pingidentity/pingone-go-sdk-legacy/pull/35)
+
 # v0.28.0 (2026-10-26)
 
 * **Breaking change** Module moved to `github.com/pingidentity/pingone-go-sdk-legacy/mfa`. Any future releases for this module will be under this new module path.
