@@ -22,8 +22,10 @@ type ApplicationSecret struct {
 	Links       *map[string]LinksHATEOASValue `json:"_links,omitempty"`
 	Environment *ObjectEnvironment            `json:"environment,omitempty"`
 	// A string that specifies the application secret ID used to authenticate to the authorization server.
-	Secret   *string                    `json:"secret,omitempty"`
-	Previous *ApplicationSecretPrevious `json:"previous,omitempty"`
+	Secret *string `json:"secret,omitempty"`
+	// A SHA-256 hash of the application client secret in `sha256:<hash>` format. This property is returned for V2 secrets.
+	SecretHash *string                    `json:"secretHash,omitempty"`
+	Previous   *ApplicationSecretPrevious `json:"previous,omitempty"`
 }
 
 // NewApplicationSecret instantiates a new ApplicationSecret object
@@ -139,6 +141,38 @@ func (o *ApplicationSecret) SetSecret(v string) {
 	o.Secret = &v
 }
 
+// GetSecretHash returns the SecretHash field value if set, zero value otherwise.
+func (o *ApplicationSecret) GetSecretHash() string {
+	if o == nil || IsNil(o.SecretHash) {
+		var ret string
+		return ret
+	}
+	return *o.SecretHash
+}
+
+// GetSecretHashOk returns a tuple with the SecretHash field value if set, nil otherwise
+// and a boolean to check if the value has been set.
+func (o *ApplicationSecret) GetSecretHashOk() (*string, bool) {
+	if o == nil || IsNil(o.SecretHash) {
+		return nil, false
+	}
+	return o.SecretHash, true
+}
+
+// HasSecretHash returns a boolean if a field has been set.
+func (o *ApplicationSecret) HasSecretHash() bool {
+	if o != nil && !IsNil(o.SecretHash) {
+		return true
+	}
+
+	return false
+}
+
+// SetSecretHash gets a reference to the given string and assigns it to the SecretHash field.
+func (o *ApplicationSecret) SetSecretHash(v string) {
+	o.SecretHash = &v
+}
+
 // GetPrevious returns the Previous field value if set, zero value otherwise.
 func (o *ApplicationSecret) GetPrevious() ApplicationSecretPrevious {
 	if o == nil || IsNil(o.Previous) {
@@ -189,6 +223,9 @@ func (o ApplicationSecret) ToMap() (map[string]interface{}, error) {
 	}
 	if !IsNil(o.Secret) {
 		toSerialize["secret"] = o.Secret
+	}
+	if !IsNil(o.SecretHash) {
+		toSerialize["secretHash"] = o.SecretHash
 	}
 	if !IsNil(o.Previous) {
 		toSerialize["previous"] = o.Previous

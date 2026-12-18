@@ -22,6 +22,8 @@ var _ MappedNullable = &ResourceSecretPrevious{}
 type ResourceSecretPrevious struct {
 	// A string that specifies the resource's previous secret. This property is returned in the response if the previous secret is not expired.
 	Secret *string `json:"secret,omitempty"`
+	// A SHA-256 hash of the previous resource secret in `sha256:<hash>` format. This property is returned for V2 secrets if the previous secret is not expired.
+	SecretHash *string `json:"secretHash,omitempty"`
 	// A timestamp that specifies how long this secret is saved (and can be used) before it expires. Supported time range is 1 minute to 30 days.
 	ExpiresAt time.Time `json:"expiresAt"`
 	// A timestamp that specifies when the previous secret was last used.
@@ -76,6 +78,38 @@ func (o *ResourceSecretPrevious) HasSecret() bool {
 // SetSecret gets a reference to the given string and assigns it to the Secret field.
 func (o *ResourceSecretPrevious) SetSecret(v string) {
 	o.Secret = &v
+}
+
+// GetSecretHash returns the SecretHash field value if set, zero value otherwise.
+func (o *ResourceSecretPrevious) GetSecretHash() string {
+	if o == nil || IsNil(o.SecretHash) {
+		var ret string
+		return ret
+	}
+	return *o.SecretHash
+}
+
+// GetSecretHashOk returns a tuple with the SecretHash field value if set, nil otherwise
+// and a boolean to check if the value has been set.
+func (o *ResourceSecretPrevious) GetSecretHashOk() (*string, bool) {
+	if o == nil || IsNil(o.SecretHash) {
+		return nil, false
+	}
+	return o.SecretHash, true
+}
+
+// HasSecretHash returns a boolean if a field has been set.
+func (o *ResourceSecretPrevious) HasSecretHash() bool {
+	if o != nil && !IsNil(o.SecretHash) {
+		return true
+	}
+
+	return false
+}
+
+// SetSecretHash gets a reference to the given string and assigns it to the SecretHash field.
+func (o *ResourceSecretPrevious) SetSecretHash(v string) {
+	o.SecretHash = &v
 }
 
 // GetExpiresAt returns the ExpiresAt field value
@@ -146,6 +180,9 @@ func (o ResourceSecretPrevious) ToMap() (map[string]interface{}, error) {
 	toSerialize := map[string]interface{}{}
 	if !IsNil(o.Secret) {
 		toSerialize["secret"] = o.Secret
+	}
+	if !IsNil(o.SecretHash) {
+		toSerialize["secretHash"] = o.SecretHash
 	}
 	toSerialize["expiresAt"] = o.ExpiresAt
 	if !IsNil(o.LastUsed) {
