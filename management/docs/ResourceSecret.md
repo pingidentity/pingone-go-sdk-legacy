@@ -6,6 +6,7 @@ Name | Type | Description | Notes
 ------------ | ------------- | ------------- | -------------
 **Environment** | Pointer to [**ObjectEnvironment**](ObjectEnvironment.md) |  | [optional] 
 **Secret** | Pointer to **string** | An auto-generated resource client secret. Possible characters are a-z, A-Z, 0-9, -, ., _, ~. The secret has a minimum length of 64 characters per SHA-512 requirements when using the HS512 algorithm to sign ID tokens using the secret as the key. | [optional] [readonly] 
+**SecretHash** | Pointer to **string** | A SHA-256 hash of the resource client secret in &#x60;sha256:&lt;hash&gt;&#x60; format. This property is returned for V2 secrets. | [optional] [readonly] 
 **Previous** | Pointer to [**ResourceSecretPrevious**](ResourceSecretPrevious.md) |  | [optional] 
 
 ## Methods
@@ -76,6 +77,31 @@ SetSecret sets Secret field to given value.
 `func (o *ResourceSecret) HasSecret() bool`
 
 HasSecret returns a boolean if a field has been set.
+
+### GetSecretHash
+
+`func (o *ResourceSecret) GetSecretHash() string`
+
+GetSecretHash returns the SecretHash field if non-nil, zero value otherwise.
+
+### GetSecretHashOk
+
+`func (o *ResourceSecret) GetSecretHashOk() (*string, bool)`
+
+GetSecretHashOk returns a tuple with the SecretHash field if it's non-nil, zero value otherwise
+and a boolean to check if the value has been set.
+
+### SetSecretHash
+
+`func (o *ResourceSecret) SetSecretHash(v string)`
+
+SetSecretHash sets SecretHash field to given value.
+
+### HasSecretHash
+
+`func (o *ResourceSecret) HasSecretHash() bool`
+
+HasSecretHash returns a boolean if a field has been set.
 
 ### GetPrevious
 

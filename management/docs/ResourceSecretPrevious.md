@@ -5,6 +5,7 @@
 Name | Type | Description | Notes
 ------------ | ------------- | ------------- | -------------
 **Secret** | Pointer to **string** | A string that specifies the resource&#39;s previous secret. This property is returned in the response if the previous secret is not expired. | [optional] [readonly] 
+**SecretHash** | Pointer to **string** | A SHA-256 hash of the previous resource secret in &#x60;sha256:&lt;hash&gt;&#x60; format. This property is returned for V2 secrets if the previous secret is not expired. | [optional] [readonly] 
 **ExpiresAt** | **time.Time** | A timestamp that specifies how long this secret is saved (and can be used) before it expires. Supported time range is 1 minute to 30 days. | 
 **LastUsed** | Pointer to **time.Time** | A timestamp that specifies when the previous secret was last used. | [optional] [readonly] 
 
@@ -51,6 +52,31 @@ SetSecret sets Secret field to given value.
 `func (o *ResourceSecretPrevious) HasSecret() bool`
 
 HasSecret returns a boolean if a field has been set.
+
+### GetSecretHash
+
+`func (o *ResourceSecretPrevious) GetSecretHash() string`
+
+GetSecretHash returns the SecretHash field if non-nil, zero value otherwise.
+
+### GetSecretHashOk
+
+`func (o *ResourceSecretPrevious) GetSecretHashOk() (*string, bool)`
+
+GetSecretHashOk returns a tuple with the SecretHash field if it's non-nil, zero value otherwise
+and a boolean to check if the value has been set.
+
+### SetSecretHash
+
+`func (o *ResourceSecretPrevious) SetSecretHash(v string)`
+
+SetSecretHash sets SecretHash field to given value.
+
+### HasSecretHash
+
+`func (o *ResourceSecretPrevious) HasSecretHash() bool`
+
+HasSecretHash returns a boolean if a field has been set.
 
 ### GetExpiresAt
 

@@ -21,8 +21,10 @@ var _ MappedNullable = &ResourceSecret{}
 type ResourceSecret struct {
 	Environment *ObjectEnvironment `json:"environment,omitempty"`
 	// An auto-generated resource client secret. Possible characters are a-z, A-Z, 0-9, -, ., _, ~. The secret has a minimum length of 64 characters per SHA-512 requirements when using the HS512 algorithm to sign ID tokens using the secret as the key.
-	Secret   *string                 `json:"secret,omitempty"`
-	Previous *ResourceSecretPrevious `json:"previous,omitempty"`
+	Secret *string `json:"secret,omitempty"`
+	// A SHA-256 hash of the resource client secret in `sha256:<hash>` format. This property is returned for V2 secrets.
+	SecretHash *string                 `json:"secretHash,omitempty"`
+	Previous   *ResourceSecretPrevious `json:"previous,omitempty"`
 }
 
 // NewResourceSecret instantiates a new ResourceSecret object
@@ -106,6 +108,38 @@ func (o *ResourceSecret) SetSecret(v string) {
 	o.Secret = &v
 }
 
+// GetSecretHash returns the SecretHash field value if set, zero value otherwise.
+func (o *ResourceSecret) GetSecretHash() string {
+	if o == nil || IsNil(o.SecretHash) {
+		var ret string
+		return ret
+	}
+	return *o.SecretHash
+}
+
+// GetSecretHashOk returns a tuple with the SecretHash field value if set, nil otherwise
+// and a boolean to check if the value has been set.
+func (o *ResourceSecret) GetSecretHashOk() (*string, bool) {
+	if o == nil || IsNil(o.SecretHash) {
+		return nil, false
+	}
+	return o.SecretHash, true
+}
+
+// HasSecretHash returns a boolean if a field has been set.
+func (o *ResourceSecret) HasSecretHash() bool {
+	if o != nil && !IsNil(o.SecretHash) {
+		return true
+	}
+
+	return false
+}
+
+// SetSecretHash gets a reference to the given string and assigns it to the SecretHash field.
+func (o *ResourceSecret) SetSecretHash(v string) {
+	o.SecretHash = &v
+}
+
 // GetPrevious returns the Previous field value if set, zero value otherwise.
 func (o *ResourceSecret) GetPrevious() ResourceSecretPrevious {
 	if o == nil || IsNil(o.Previous) {
@@ -153,6 +187,9 @@ func (o ResourceSecret) ToMap() (map[string]interface{}, error) {
 	}
 	if !IsNil(o.Secret) {
 		toSerialize["secret"] = o.Secret
+	}
+	if !IsNil(o.SecretHash) {
+		toSerialize["secretHash"] = o.SecretHash
 	}
 	if !IsNil(o.Previous) {
 		toSerialize["previous"] = o.Previous

@@ -7,6 +7,7 @@ Name | Type | Description | Notes
 **Links** | Pointer to [**map[string]LinksHATEOASValue**](LinksHATEOASValue.md) |  | [optional] [readonly] 
 **Environment** | Pointer to [**ObjectEnvironment**](ObjectEnvironment.md) |  | [optional] 
 **Secret** | Pointer to **string** | A string that specifies the application secret ID used to authenticate to the authorization server. | [optional] [readonly] 
+**SecretHash** | Pointer to **string** | A SHA-256 hash of the application client secret in &#x60;sha256:&lt;hash&gt;&#x60; format. This property is returned for V2 secrets. | [optional] [readonly] 
 **Previous** | Pointer to [**ApplicationSecretPrevious**](ApplicationSecretPrevious.md) |  | [optional] 
 
 ## Methods
@@ -102,6 +103,31 @@ SetSecret sets Secret field to given value.
 `func (o *ApplicationSecret) HasSecret() bool`
 
 HasSecret returns a boolean if a field has been set.
+
+### GetSecretHash
+
+`func (o *ApplicationSecret) GetSecretHash() string`
+
+GetSecretHash returns the SecretHash field if non-nil, zero value otherwise.
+
+### GetSecretHashOk
+
+`func (o *ApplicationSecret) GetSecretHashOk() (*string, bool)`
+
+GetSecretHashOk returns a tuple with the SecretHash field if it's non-nil, zero value otherwise
+and a boolean to check if the value has been set.
+
+### SetSecretHash
+
+`func (o *ApplicationSecret) SetSecretHash(v string)`
+
+SetSecretHash sets SecretHash field to given value.
+
+### HasSecretHash
+
+`func (o *ApplicationSecret) HasSecretHash() bool`
+
+HasSecretHash returns a boolean if a field has been set.
 
 ### GetPrevious
 
