@@ -40114,11 +40114,13 @@ components:
           id: id
         previous:
           lastUsed: 2000-01-23T04:56:07.000+00:00
+          secretHash: secretHash
           secret: secret
           expiresAt: 2000-01-23T04:56:07.000+00:00
         _links:
           key:
             href: https://openapi-generator.tech
+        secretHash: secretHash
         secret: secret
       properties:
         _links:
@@ -40132,6 +40134,11 @@ components:
           description: A string that specifies the application secret ID used to authenticate
             to the authorization server.
           format: password
+          readOnly: true
+          type: string
+        secretHash:
+          description: A SHA-256 hash of the application client secret in `sha256:<hash>`
+            format. This property is returned for V2 secrets.
           readOnly: true
           type: string
         previous:
@@ -47314,8 +47321,10 @@ components:
           id: id
         previous:
           lastUsed: 2000-01-23T04:56:07.000+00:00
+          secretHash: secretHash
           secret: secret
           expiresAt: 2000-01-23T04:56:07.000+00:00
+        secretHash: secretHash
         secret: secret
       properties:
         environment:
@@ -47326,6 +47335,11 @@ components:
             \ characters per SHA-512 requirements when using the HS512 algorithm to\
             \ sign ID tokens using the secret as the key."
           format: password
+          readOnly: true
+          type: string
+        secretHash:
+          description: A SHA-256 hash of the resource client secret in `sha256:<hash>`
+            format. This property is returned for V2 secrets.
           readOnly: true
           type: string
         previous:
@@ -49789,6 +49803,7 @@ components:
     ApplicationSecret_previous:
       example:
         lastUsed: 2000-01-23T04:56:07.000+00:00
+        secretHash: secretHash
         secret: secret
         expiresAt: 2000-01-23T04:56:07.000+00:00
       properties:
@@ -49796,6 +49811,12 @@ components:
           description: A string that specifies the previous application secret. This
             property is returned in the response if the previous secret is not expired.
           format: password
+          readOnly: true
+          type: string
+        secretHash:
+          description: A SHA-256 hash of the previous application secret in `sha256:<hash>`
+            format. This property is returned for V2 secrets if the previous secret
+            is not expired.
           readOnly: true
           type: string
         expiresAt:
@@ -54579,6 +54600,7 @@ components:
         \ it expires, and when it was last used."
       example:
         lastUsed: 2000-01-23T04:56:07.000+00:00
+        secretHash: secretHash
         secret: secret
         expiresAt: 2000-01-23T04:56:07.000+00:00
       properties:
@@ -54586,6 +54608,12 @@ components:
           description: A string that specifies the resource's previous secret. This
             property is returned in the response if the previous secret is not expired.
           format: password
+          readOnly: true
+          type: string
+        secretHash:
+          description: A SHA-256 hash of the previous resource secret in `sha256:<hash>`
+            format. This property is returned for V2 secrets if the previous secret
+            is not expired.
           readOnly: true
           type: string
         expiresAt:
