@@ -17,7 +17,8 @@ Name | Type | Description | Notes
 **CreatedAt** | Pointer to **string** | The time the resource was created. | [optional] [readonly] 
 **UpdatedAt** | Pointer to **string** | The time the resource was last updated. | [optional] [readonly] 
 **ClientId** | **string** | A string that specifies the application ID from Apple. This is the identifier obtained after registering a services ID in the Apple developer portal. This is a required property. | 
-**ClientSecretSigningKey** | **string** | A string that specifies the private key that is used to generate a client secret. This is a required property. | 
+**ClientSecretSigningKey** | Pointer to **string** | A string that specifies the private key that is used to generate a client secret. Required when creating the IdP. Omit it when updating to retain the existing signing key. | [optional] 
+**ClientSecretSigningKeyHash** | Pointer to **string** | A SHA-256 hash of the client secret signing key in &#x60;sha256:&lt;hash&gt;&#x60; format. This can be used to determine whether the signing key has changed. | [optional] [readonly] 
 **KeyId** | **string** | A 10-character string that Apple uses to identify an authentication key. This is a required property. | 
 **TeamId** | **string** | A 10-character string that Apple uses to identify teams. This is a required property. | 
 
@@ -25,7 +26,7 @@ Name | Type | Description | Notes
 
 ### NewIdentityProviderApple
 
-`func NewIdentityProviderApple(enabled bool, name string, type_ EnumIdentityProviderExt, clientId string, clientSecretSigningKey string, keyId string, teamId string, ) *IdentityProviderApple`
+`func NewIdentityProviderApple(enabled bool, name string, type_ EnumIdentityProviderExt, clientId string, keyId string, teamId string, ) *IdentityProviderApple`
 
 NewIdentityProviderApple instantiates a new IdentityProviderApple object
 This constructor will assign default values to properties that have it defined,
@@ -364,6 +365,36 @@ and a boolean to check if the value has been set.
 
 SetClientSecretSigningKey sets ClientSecretSigningKey field to given value.
 
+### HasClientSecretSigningKey
+
+`func (o *IdentityProviderApple) HasClientSecretSigningKey() bool`
+
+HasClientSecretSigningKey returns a boolean if a field has been set.
+
+### GetClientSecretSigningKeyHash
+
+`func (o *IdentityProviderApple) GetClientSecretSigningKeyHash() string`
+
+GetClientSecretSigningKeyHash returns the ClientSecretSigningKeyHash field if non-nil, zero value otherwise.
+
+### GetClientSecretSigningKeyHashOk
+
+`func (o *IdentityProviderApple) GetClientSecretSigningKeyHashOk() (*string, bool)`
+
+GetClientSecretSigningKeyHashOk returns a tuple with the ClientSecretSigningKeyHash field if it's non-nil, zero value otherwise
+and a boolean to check if the value has been set.
+
+### SetClientSecretSigningKeyHash
+
+`func (o *IdentityProviderApple) SetClientSecretSigningKeyHash(v string)`
+
+SetClientSecretSigningKeyHash sets ClientSecretSigningKeyHash field to given value.
+
+### HasClientSecretSigningKeyHash
+
+`func (o *IdentityProviderApple) HasClientSecretSigningKeyHash() bool`
+
+HasClientSecretSigningKeyHash returns a boolean if a field has been set.
 
 ### GetKeyId
 

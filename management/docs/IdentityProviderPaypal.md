@@ -17,14 +17,15 @@ Name | Type | Description | Notes
 **CreatedAt** | Pointer to **string** | The time the resource was created. | [optional] [readonly] 
 **UpdatedAt** | Pointer to **string** | The time the resource was last updated. | [optional] [readonly] 
 **ClientId** | **string** | A string that specifies the application ID from PayPal. This is a required property. | 
-**ClientSecret** | **string** | A string that specifies the application secret from PayPal. This is a required property. | 
+**ClientSecret** | Pointer to **string** | A string that specifies the application secret from PayPal. Required when creating the IdP. Omit it when updating to retain the existing secret. | [optional] 
+**ClientSecretHash** | Pointer to **string** | A SHA-256 hash of the client secret in &#x60;sha256:&lt;hash&gt;&#x60; format. This can be used to determine whether the client secret has changed. | [optional] [readonly] 
 **ClientEnvironment** | **string** | A string that specifies the PayPal environment. Options are sandbox, and live. This is a required property. | 
 
 ## Methods
 
 ### NewIdentityProviderPaypal
 
-`func NewIdentityProviderPaypal(enabled bool, name string, type_ EnumIdentityProviderExt, clientId string, clientSecret string, clientEnvironment string, ) *IdentityProviderPaypal`
+`func NewIdentityProviderPaypal(enabled bool, name string, type_ EnumIdentityProviderExt, clientId string, clientEnvironment string, ) *IdentityProviderPaypal`
 
 NewIdentityProviderPaypal instantiates a new IdentityProviderPaypal object
 This constructor will assign default values to properties that have it defined,
@@ -363,6 +364,36 @@ and a boolean to check if the value has been set.
 
 SetClientSecret sets ClientSecret field to given value.
 
+### HasClientSecret
+
+`func (o *IdentityProviderPaypal) HasClientSecret() bool`
+
+HasClientSecret returns a boolean if a field has been set.
+
+### GetClientSecretHash
+
+`func (o *IdentityProviderPaypal) GetClientSecretHash() string`
+
+GetClientSecretHash returns the ClientSecretHash field if non-nil, zero value otherwise.
+
+### GetClientSecretHashOk
+
+`func (o *IdentityProviderPaypal) GetClientSecretHashOk() (*string, bool)`
+
+GetClientSecretHashOk returns a tuple with the ClientSecretHash field if it's non-nil, zero value otherwise
+and a boolean to check if the value has been set.
+
+### SetClientSecretHash
+
+`func (o *IdentityProviderPaypal) SetClientSecretHash(v string)`
+
+SetClientSecretHash sets ClientSecretHash field to given value.
+
+### HasClientSecretHash
+
+`func (o *IdentityProviderPaypal) HasClientSecretHash() bool`
+
+HasClientSecretHash returns a boolean if a field has been set.
 
 ### GetClientEnvironment
 

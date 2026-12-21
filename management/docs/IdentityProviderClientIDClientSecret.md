@@ -17,13 +17,14 @@ Name | Type | Description | Notes
 **CreatedAt** | Pointer to **string** | The time the resource was created. | [optional] [readonly] 
 **UpdatedAt** | Pointer to **string** | The time the resource was last updated. | [optional] [readonly] 
 **ClientId** | **string** | A string that specifies the application ID from the provider. This is a required property. | 
-**ClientSecret** | **string** | A string that specifies the application secret from the provider. This is a required property. | 
+**ClientSecret** | Pointer to **string** | A string that specifies the application secret from the provider. Required when creating the IdP. Omit it when updating to retain the existing secret. | [optional] 
+**ClientSecretHash** | Pointer to **string** | A SHA-256 hash of the client secret in &#x60;sha256:&lt;hash&gt;&#x60; format. This can be used to determine whether the client secret has changed. | [optional] [readonly] 
 
 ## Methods
 
 ### NewIdentityProviderClientIDClientSecret
 
-`func NewIdentityProviderClientIDClientSecret(enabled bool, name string, type_ EnumIdentityProviderExt, clientId string, clientSecret string, ) *IdentityProviderClientIDClientSecret`
+`func NewIdentityProviderClientIDClientSecret(enabled bool, name string, type_ EnumIdentityProviderExt, clientId string, ) *IdentityProviderClientIDClientSecret`
 
 NewIdentityProviderClientIDClientSecret instantiates a new IdentityProviderClientIDClientSecret object
 This constructor will assign default values to properties that have it defined,
@@ -362,6 +363,36 @@ and a boolean to check if the value has been set.
 
 SetClientSecret sets ClientSecret field to given value.
 
+### HasClientSecret
+
+`func (o *IdentityProviderClientIDClientSecret) HasClientSecret() bool`
+
+HasClientSecret returns a boolean if a field has been set.
+
+### GetClientSecretHash
+
+`func (o *IdentityProviderClientIDClientSecret) GetClientSecretHash() string`
+
+GetClientSecretHash returns the ClientSecretHash field if non-nil, zero value otherwise.
+
+### GetClientSecretHashOk
+
+`func (o *IdentityProviderClientIDClientSecret) GetClientSecretHashOk() (*string, bool)`
+
+GetClientSecretHashOk returns a tuple with the ClientSecretHash field if it's non-nil, zero value otherwise
+and a boolean to check if the value has been set.
+
+### SetClientSecretHash
+
+`func (o *IdentityProviderClientIDClientSecret) SetClientSecretHash(v string)`
+
+SetClientSecretHash sets ClientSecretHash field to given value.
+
+### HasClientSecretHash
+
+`func (o *IdentityProviderClientIDClientSecret) HasClientSecretHash() bool`
+
+HasClientSecretHash returns a boolean if a field has been set.
 
 
 [[Back to Model list]](../README.md#documentation-for-models) [[Back to API list]](../README.md#documentation-for-api-endpoints) [[Back to README]](../README.md)

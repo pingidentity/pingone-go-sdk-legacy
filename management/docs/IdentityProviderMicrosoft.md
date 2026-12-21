@@ -17,14 +17,15 @@ Name | Type | Description | Notes
 **CreatedAt** | Pointer to **string** | The time the resource was created. | [optional] [readonly] 
 **UpdatedAt** | Pointer to **string** | The time the resource was last updated. | [optional] [readonly] 
 **ClientId** | **string** | A string that specifies the application ID from the provider. This is a required property. | 
-**ClientSecret** | **string** | A string that specifies the application secret from the provider. This is a required property. | 
+**ClientSecret** | Pointer to **string** | A string that specifies the application secret from the provider. Required when creating the IdP. Omit it when updating to retain the existing secret. | [optional] 
+**ClientSecretHash** | Pointer to **string** | A SHA-256 hash of the client secret in &#x60;sha256:&lt;hash&gt;&#x60; format. This can be used to determine whether the client secret has changed. | [optional] [readonly] 
 **TenantId** | Pointer to **string** | A string that specifies the tenant ID from Microsoft Entra ID. This property is required if Entra ID is enabled. | [optional] 
 
 ## Methods
 
 ### NewIdentityProviderMicrosoft
 
-`func NewIdentityProviderMicrosoft(enabled bool, name string, type_ EnumIdentityProviderExt, clientId string, clientSecret string, ) *IdentityProviderMicrosoft`
+`func NewIdentityProviderMicrosoft(enabled bool, name string, type_ EnumIdentityProviderExt, clientId string, ) *IdentityProviderMicrosoft`
 
 NewIdentityProviderMicrosoft instantiates a new IdentityProviderMicrosoft object
 This constructor will assign default values to properties that have it defined,
@@ -363,6 +364,36 @@ and a boolean to check if the value has been set.
 
 SetClientSecret sets ClientSecret field to given value.
 
+### HasClientSecret
+
+`func (o *IdentityProviderMicrosoft) HasClientSecret() bool`
+
+HasClientSecret returns a boolean if a field has been set.
+
+### GetClientSecretHash
+
+`func (o *IdentityProviderMicrosoft) GetClientSecretHash() string`
+
+GetClientSecretHash returns the ClientSecretHash field if non-nil, zero value otherwise.
+
+### GetClientSecretHashOk
+
+`func (o *IdentityProviderMicrosoft) GetClientSecretHashOk() (*string, bool)`
+
+GetClientSecretHashOk returns a tuple with the ClientSecretHash field if it's non-nil, zero value otherwise
+and a boolean to check if the value has been set.
+
+### SetClientSecretHash
+
+`func (o *IdentityProviderMicrosoft) SetClientSecretHash(v string)`
+
+SetClientSecretHash sets ClientSecretHash field to given value.
+
+### HasClientSecretHash
+
+`func (o *IdentityProviderMicrosoft) HasClientSecretHash() bool`
+
+HasClientSecretHash returns a boolean if a field has been set.
 
 ### GetTenantId
 
