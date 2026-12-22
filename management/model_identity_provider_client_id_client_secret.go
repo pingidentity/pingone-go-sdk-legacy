@@ -39,21 +39,22 @@ type IdentityProviderClientIDClientSecret struct {
 	UpdatedAt *string `json:"updatedAt,omitempty"`
 	// A string that specifies the application ID from the provider. This is a required property.
 	ClientId string `json:"clientId"`
-	// A string that specifies the application secret from the provider. This is a required property.
-	ClientSecret string `json:"clientSecret"`
+	// A string that specifies the application secret from the provider. Required when creating the IdP. Omit it when updating to retain the existing secret.
+	ClientSecret *string `json:"clientSecret,omitempty"`
+	// A SHA-256 hash of the client secret in `sha256:<hash>` format. This can be used to determine whether the client secret has changed.
+	ClientSecretHash *string `json:"clientSecretHash,omitempty"`
 }
 
 // NewIdentityProviderClientIDClientSecret instantiates a new IdentityProviderClientIDClientSecret object
 // This constructor will assign default values to properties that have it defined,
 // and makes sure properties required by API are set, but the set of arguments
 // will change when the set of required properties is changed
-func NewIdentityProviderClientIDClientSecret(enabled bool, name string, type_ EnumIdentityProviderExt, clientId string, clientSecret string) *IdentityProviderClientIDClientSecret {
+func NewIdentityProviderClientIDClientSecret(enabled bool, name string, type_ EnumIdentityProviderExt, clientId string) *IdentityProviderClientIDClientSecret {
 	this := IdentityProviderClientIDClientSecret{}
 	this.Enabled = enabled
 	this.Name = name
 	this.Type = type_
 	this.ClientId = clientId
-	this.ClientSecret = clientSecret
 	return &this
 }
 
@@ -449,28 +450,68 @@ func (o *IdentityProviderClientIDClientSecret) SetClientId(v string) {
 	o.ClientId = v
 }
 
-// GetClientSecret returns the ClientSecret field value
+// GetClientSecret returns the ClientSecret field value if set, zero value otherwise.
 func (o *IdentityProviderClientIDClientSecret) GetClientSecret() string {
-	if o == nil {
+	if o == nil || IsNil(o.ClientSecret) {
 		var ret string
 		return ret
 	}
-
-	return o.ClientSecret
+	return *o.ClientSecret
 }
 
-// GetClientSecretOk returns a tuple with the ClientSecret field value
+// GetClientSecretOk returns a tuple with the ClientSecret field value if set, nil otherwise
 // and a boolean to check if the value has been set.
 func (o *IdentityProviderClientIDClientSecret) GetClientSecretOk() (*string, bool) {
-	if o == nil {
+	if o == nil || IsNil(o.ClientSecret) {
 		return nil, false
 	}
-	return &o.ClientSecret, true
+	return o.ClientSecret, true
 }
 
-// SetClientSecret sets field value
+// HasClientSecret returns a boolean if a field has been set.
+func (o *IdentityProviderClientIDClientSecret) HasClientSecret() bool {
+	if o != nil && !IsNil(o.ClientSecret) {
+		return true
+	}
+
+	return false
+}
+
+// SetClientSecret gets a reference to the given string and assigns it to the ClientSecret field.
 func (o *IdentityProviderClientIDClientSecret) SetClientSecret(v string) {
-	o.ClientSecret = v
+	o.ClientSecret = &v
+}
+
+// GetClientSecretHash returns the ClientSecretHash field value if set, zero value otherwise.
+func (o *IdentityProviderClientIDClientSecret) GetClientSecretHash() string {
+	if o == nil || IsNil(o.ClientSecretHash) {
+		var ret string
+		return ret
+	}
+	return *o.ClientSecretHash
+}
+
+// GetClientSecretHashOk returns a tuple with the ClientSecretHash field value if set, nil otherwise
+// and a boolean to check if the value has been set.
+func (o *IdentityProviderClientIDClientSecret) GetClientSecretHashOk() (*string, bool) {
+	if o == nil || IsNil(o.ClientSecretHash) {
+		return nil, false
+	}
+	return o.ClientSecretHash, true
+}
+
+// HasClientSecretHash returns a boolean if a field has been set.
+func (o *IdentityProviderClientIDClientSecret) HasClientSecretHash() bool {
+	if o != nil && !IsNil(o.ClientSecretHash) {
+		return true
+	}
+
+	return false
+}
+
+// SetClientSecretHash gets a reference to the given string and assigns it to the ClientSecretHash field.
+func (o *IdentityProviderClientIDClientSecret) SetClientSecretHash(v string) {
+	o.ClientSecretHash = &v
 }
 
 func (o IdentityProviderClientIDClientSecret) MarshalJSON() ([]byte, error) {
@@ -514,7 +555,12 @@ func (o IdentityProviderClientIDClientSecret) ToMap() (map[string]interface{}, e
 		toSerialize["updatedAt"] = o.UpdatedAt
 	}
 	toSerialize["clientId"] = o.ClientId
-	toSerialize["clientSecret"] = o.ClientSecret
+	if !IsNil(o.ClientSecret) {
+		toSerialize["clientSecret"] = o.ClientSecret
+	}
+	if !IsNil(o.ClientSecretHash) {
+		toSerialize["clientSecretHash"] = o.ClientSecretHash
+	}
 	return toSerialize, nil
 }
 

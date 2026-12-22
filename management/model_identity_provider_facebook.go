@@ -39,21 +39,22 @@ type IdentityProviderFacebook struct {
 	UpdatedAt *string `json:"updatedAt,omitempty"`
 	// A string that specifies the application ID from Facebook. This is a required property.
 	AppId string `json:"appId"`
-	// A string that specifies the application secret from Facebook. This is a required property.
-	AppSecret string `json:"appSecret"`
+	// A string that specifies the application secret from Facebook. Required when creating the IdP. Omit it when updating to retain the existing secret.
+	AppSecret *string `json:"appSecret,omitempty"`
+	// A SHA-256 hash of the application secret in `sha256:<hash>` format. This can be used to determine whether the application secret has changed.
+	AppSecretHash *string `json:"appSecretHash,omitempty"`
 }
 
 // NewIdentityProviderFacebook instantiates a new IdentityProviderFacebook object
 // This constructor will assign default values to properties that have it defined,
 // and makes sure properties required by API are set, but the set of arguments
 // will change when the set of required properties is changed
-func NewIdentityProviderFacebook(enabled bool, name string, type_ EnumIdentityProviderExt, appId string, appSecret string) *IdentityProviderFacebook {
+func NewIdentityProviderFacebook(enabled bool, name string, type_ EnumIdentityProviderExt, appId string) *IdentityProviderFacebook {
 	this := IdentityProviderFacebook{}
 	this.Enabled = enabled
 	this.Name = name
 	this.Type = type_
 	this.AppId = appId
-	this.AppSecret = appSecret
 	return &this
 }
 
@@ -449,28 +450,68 @@ func (o *IdentityProviderFacebook) SetAppId(v string) {
 	o.AppId = v
 }
 
-// GetAppSecret returns the AppSecret field value
+// GetAppSecret returns the AppSecret field value if set, zero value otherwise.
 func (o *IdentityProviderFacebook) GetAppSecret() string {
-	if o == nil {
+	if o == nil || IsNil(o.AppSecret) {
 		var ret string
 		return ret
 	}
-
-	return o.AppSecret
+	return *o.AppSecret
 }
 
-// GetAppSecretOk returns a tuple with the AppSecret field value
+// GetAppSecretOk returns a tuple with the AppSecret field value if set, nil otherwise
 // and a boolean to check if the value has been set.
 func (o *IdentityProviderFacebook) GetAppSecretOk() (*string, bool) {
-	if o == nil {
+	if o == nil || IsNil(o.AppSecret) {
 		return nil, false
 	}
-	return &o.AppSecret, true
+	return o.AppSecret, true
 }
 
-// SetAppSecret sets field value
+// HasAppSecret returns a boolean if a field has been set.
+func (o *IdentityProviderFacebook) HasAppSecret() bool {
+	if o != nil && !IsNil(o.AppSecret) {
+		return true
+	}
+
+	return false
+}
+
+// SetAppSecret gets a reference to the given string and assigns it to the AppSecret field.
 func (o *IdentityProviderFacebook) SetAppSecret(v string) {
-	o.AppSecret = v
+	o.AppSecret = &v
+}
+
+// GetAppSecretHash returns the AppSecretHash field value if set, zero value otherwise.
+func (o *IdentityProviderFacebook) GetAppSecretHash() string {
+	if o == nil || IsNil(o.AppSecretHash) {
+		var ret string
+		return ret
+	}
+	return *o.AppSecretHash
+}
+
+// GetAppSecretHashOk returns a tuple with the AppSecretHash field value if set, nil otherwise
+// and a boolean to check if the value has been set.
+func (o *IdentityProviderFacebook) GetAppSecretHashOk() (*string, bool) {
+	if o == nil || IsNil(o.AppSecretHash) {
+		return nil, false
+	}
+	return o.AppSecretHash, true
+}
+
+// HasAppSecretHash returns a boolean if a field has been set.
+func (o *IdentityProviderFacebook) HasAppSecretHash() bool {
+	if o != nil && !IsNil(o.AppSecretHash) {
+		return true
+	}
+
+	return false
+}
+
+// SetAppSecretHash gets a reference to the given string and assigns it to the AppSecretHash field.
+func (o *IdentityProviderFacebook) SetAppSecretHash(v string) {
+	o.AppSecretHash = &v
 }
 
 func (o IdentityProviderFacebook) MarshalJSON() ([]byte, error) {
@@ -514,7 +555,12 @@ func (o IdentityProviderFacebook) ToMap() (map[string]interface{}, error) {
 		toSerialize["updatedAt"] = o.UpdatedAt
 	}
 	toSerialize["appId"] = o.AppId
-	toSerialize["appSecret"] = o.AppSecret
+	if !IsNil(o.AppSecret) {
+		toSerialize["appSecret"] = o.AppSecret
+	}
+	if !IsNil(o.AppSecretHash) {
+		toSerialize["appSecretHash"] = o.AppSecretHash
+	}
 	return toSerialize, nil
 }
 

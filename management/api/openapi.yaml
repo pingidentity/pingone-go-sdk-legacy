@@ -44429,12 +44429,18 @@ components:
             type: string
           appSecret:
             description: A string that specifies the application secret from Facebook.
-              This is a required property.
+              Required when creating the IdP. Omit it when updating to retain the
+              existing secret.
             format: password
+            type: string
+          appSecretHash:
+            description: A SHA-256 hash of the application secret in `sha256:<hash>`
+              format. This can be used to determine whether the application secret
+              has changed.
+            readOnly: true
             type: string
         required:
         - appId
-        - appSecret
         type: object
     IdentityProviderClientIDClientSecret:
       allOf:
@@ -44446,12 +44452,17 @@ components:
             type: string
           clientSecret:
             description: A string that specifies the application secret from the provider.
-              This is a required property.
+              Required when creating the IdP. Omit it when updating to retain the
+              existing secret.
             format: password
+            type: string
+          clientSecretHash:
+            description: A SHA-256 hash of the client secret in `sha256:<hash>` format.
+              This can be used to determine whether the client secret has changed.
+            readOnly: true
             type: string
         required:
         - clientId
-        - clientSecret
         type: object
     IdentityProviderMicrosoft:
       allOf:
@@ -44477,8 +44488,14 @@ components:
             type: string
           clientSecret:
             description: A string that specifies the application secret from the OIDC
-              identity provider. This is a required property.
+              identity provider. Required when creating the IdP. Omit it when updating
+              to retain the existing secret.
             format: password
+            type: string
+          clientSecretHash:
+            description: A SHA-256 hash of the client secret in `sha256:<hash>` format.
+              This can be used to determine whether the client secret has changed.
+            readOnly: true
             type: string
           discoveryEndpoint:
             description: A string that specifies the OIDC identity provider's discovery
@@ -44527,7 +44544,6 @@ components:
         required:
         - authorizationEndpoint
         - clientId
-        - clientSecret
         - issuer
         - jwksEndpoint
         - scopes
@@ -44545,8 +44561,14 @@ components:
             type: string
           clientSecretSigningKey:
             description: A string that specifies the private key that is used to generate
-              a client secret. This is a required property.
+              a client secret. Required when creating the IdP. Omit it when updating
+              to retain the existing signing key.
             format: password
+            type: string
+          clientSecretSigningKeyHash:
+            description: A SHA-256 hash of the client secret signing key in `sha256:<hash>`
+              format. This can be used to determine whether the signing key has changed.
+            readOnly: true
             type: string
           keyId:
             description: A 10-character string that Apple uses to identify an authentication
@@ -44558,7 +44580,6 @@ components:
             type: string
         required:
         - clientId
-        - clientSecretSigningKey
         - keyId
         - teamId
         type: object
@@ -44572,8 +44593,14 @@ components:
             type: string
           clientSecret:
             description: A string that specifies the application secret from PayPal.
-              This is a required property.
+              Required when creating the IdP. Omit it when updating to retain the
+              existing secret.
             format: password
+            type: string
+          clientSecretHash:
+            description: A SHA-256 hash of the client secret in `sha256:<hash>` format.
+              This can be used to determine whether the client secret has changed.
+            readOnly: true
             type: string
           clientEnvironment:
             description: "A string that specifies the PayPal environment. Options\
@@ -44582,7 +44609,6 @@ components:
         required:
         - clientEnvironment
         - clientId
-        - clientSecret
         type: object
     IdentityProviderSAML:
       allOf:

@@ -18,7 +18,8 @@ Name | Type | Description | Notes
 **UpdatedAt** | Pointer to **string** | The time the resource was last updated. | [optional] [readonly] 
 **AuthorizationEndpoint** | **string** | A string that specifies the the OIDC identity provider&#39;s authorization endpoint. This value must be a URL that uses https. This is a required property. | 
 **ClientId** | **string** | A string that specifies the application ID from the OIDC identity provider. This is a required property. | 
-**ClientSecret** | **string** | A string that specifies the application secret from the OIDC identity provider. This is a required property. | 
+**ClientSecret** | Pointer to **string** | A string that specifies the application secret from the OIDC identity provider. Required when creating the IdP. Omit it when updating to retain the existing secret. | [optional] 
+**ClientSecretHash** | Pointer to **string** | A SHA-256 hash of the client secret in &#x60;sha256:&lt;hash&gt;&#x60; format. This can be used to determine whether the client secret has changed. | [optional] [readonly] 
 **DiscoveryEndpoint** | Pointer to **string** | A string that specifies the OIDC identity provider&#39;s discovery endpoint. This value must be a URL that uses https. | [optional] 
 **Issuer** | **string** | A string that specifies the issuer to which the authentication is sent for the OIDC identity provider. This value must be a URL that uses https. This is a required property. | 
 **JwksEndpoint** | **string** | A string that specifies the OIDC identity provider&#39;s jwks endpoint. This value must be a URL that uses https. This is a required property. | 
@@ -33,7 +34,7 @@ Name | Type | Description | Notes
 
 ### NewIdentityProviderOIDC
 
-`func NewIdentityProviderOIDC(enabled bool, name string, type_ EnumIdentityProviderExt, authorizationEndpoint string, clientId string, clientSecret string, issuer string, jwksEndpoint string, scopes []string, tokenEndpoint string, tokenEndpointAuthMethod EnumIdentityProviderOIDCTokenAuthMethod, ) *IdentityProviderOIDC`
+`func NewIdentityProviderOIDC(enabled bool, name string, type_ EnumIdentityProviderExt, authorizationEndpoint string, clientId string, issuer string, jwksEndpoint string, scopes []string, tokenEndpoint string, tokenEndpointAuthMethod EnumIdentityProviderOIDCTokenAuthMethod, ) *IdentityProviderOIDC`
 
 NewIdentityProviderOIDC instantiates a new IdentityProviderOIDC object
 This constructor will assign default values to properties that have it defined,
@@ -392,6 +393,36 @@ and a boolean to check if the value has been set.
 
 SetClientSecret sets ClientSecret field to given value.
 
+### HasClientSecret
+
+`func (o *IdentityProviderOIDC) HasClientSecret() bool`
+
+HasClientSecret returns a boolean if a field has been set.
+
+### GetClientSecretHash
+
+`func (o *IdentityProviderOIDC) GetClientSecretHash() string`
+
+GetClientSecretHash returns the ClientSecretHash field if non-nil, zero value otherwise.
+
+### GetClientSecretHashOk
+
+`func (o *IdentityProviderOIDC) GetClientSecretHashOk() (*string, bool)`
+
+GetClientSecretHashOk returns a tuple with the ClientSecretHash field if it's non-nil, zero value otherwise
+and a boolean to check if the value has been set.
+
+### SetClientSecretHash
+
+`func (o *IdentityProviderOIDC) SetClientSecretHash(v string)`
+
+SetClientSecretHash sets ClientSecretHash field to given value.
+
+### HasClientSecretHash
+
+`func (o *IdentityProviderOIDC) HasClientSecretHash() bool`
+
+HasClientSecretHash returns a boolean if a field has been set.
 
 ### GetDiscoveryEndpoint
 

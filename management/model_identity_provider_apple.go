@@ -39,8 +39,10 @@ type IdentityProviderApple struct {
 	UpdatedAt *string `json:"updatedAt,omitempty"`
 	// A string that specifies the application ID from Apple. This is the identifier obtained after registering a services ID in the Apple developer portal. This is a required property.
 	ClientId string `json:"clientId"`
-	// A string that specifies the private key that is used to generate a client secret. This is a required property.
-	ClientSecretSigningKey string `json:"clientSecretSigningKey"`
+	// A string that specifies the private key that is used to generate a client secret. Required when creating the IdP. Omit it when updating to retain the existing signing key.
+	ClientSecretSigningKey *string `json:"clientSecretSigningKey,omitempty"`
+	// A SHA-256 hash of the client secret signing key in `sha256:<hash>` format. This can be used to determine whether the signing key has changed.
+	ClientSecretSigningKeyHash *string `json:"clientSecretSigningKeyHash,omitempty"`
 	// A 10-character string that Apple uses to identify an authentication key. This is a required property.
 	KeyId string `json:"keyId"`
 	// A 10-character string that Apple uses to identify teams. This is a required property.
@@ -51,13 +53,12 @@ type IdentityProviderApple struct {
 // This constructor will assign default values to properties that have it defined,
 // and makes sure properties required by API are set, but the set of arguments
 // will change when the set of required properties is changed
-func NewIdentityProviderApple(enabled bool, name string, type_ EnumIdentityProviderExt, clientId string, clientSecretSigningKey string, keyId string, teamId string) *IdentityProviderApple {
+func NewIdentityProviderApple(enabled bool, name string, type_ EnumIdentityProviderExt, clientId string, keyId string, teamId string) *IdentityProviderApple {
 	this := IdentityProviderApple{}
 	this.Enabled = enabled
 	this.Name = name
 	this.Type = type_
 	this.ClientId = clientId
-	this.ClientSecretSigningKey = clientSecretSigningKey
 	this.KeyId = keyId
 	this.TeamId = teamId
 	return &this
@@ -455,28 +456,68 @@ func (o *IdentityProviderApple) SetClientId(v string) {
 	o.ClientId = v
 }
 
-// GetClientSecretSigningKey returns the ClientSecretSigningKey field value
+// GetClientSecretSigningKey returns the ClientSecretSigningKey field value if set, zero value otherwise.
 func (o *IdentityProviderApple) GetClientSecretSigningKey() string {
-	if o == nil {
+	if o == nil || IsNil(o.ClientSecretSigningKey) {
 		var ret string
 		return ret
 	}
-
-	return o.ClientSecretSigningKey
+	return *o.ClientSecretSigningKey
 }
 
-// GetClientSecretSigningKeyOk returns a tuple with the ClientSecretSigningKey field value
+// GetClientSecretSigningKeyOk returns a tuple with the ClientSecretSigningKey field value if set, nil otherwise
 // and a boolean to check if the value has been set.
 func (o *IdentityProviderApple) GetClientSecretSigningKeyOk() (*string, bool) {
-	if o == nil {
+	if o == nil || IsNil(o.ClientSecretSigningKey) {
 		return nil, false
 	}
-	return &o.ClientSecretSigningKey, true
+	return o.ClientSecretSigningKey, true
 }
 
-// SetClientSecretSigningKey sets field value
+// HasClientSecretSigningKey returns a boolean if a field has been set.
+func (o *IdentityProviderApple) HasClientSecretSigningKey() bool {
+	if o != nil && !IsNil(o.ClientSecretSigningKey) {
+		return true
+	}
+
+	return false
+}
+
+// SetClientSecretSigningKey gets a reference to the given string and assigns it to the ClientSecretSigningKey field.
 func (o *IdentityProviderApple) SetClientSecretSigningKey(v string) {
-	o.ClientSecretSigningKey = v
+	o.ClientSecretSigningKey = &v
+}
+
+// GetClientSecretSigningKeyHash returns the ClientSecretSigningKeyHash field value if set, zero value otherwise.
+func (o *IdentityProviderApple) GetClientSecretSigningKeyHash() string {
+	if o == nil || IsNil(o.ClientSecretSigningKeyHash) {
+		var ret string
+		return ret
+	}
+	return *o.ClientSecretSigningKeyHash
+}
+
+// GetClientSecretSigningKeyHashOk returns a tuple with the ClientSecretSigningKeyHash field value if set, nil otherwise
+// and a boolean to check if the value has been set.
+func (o *IdentityProviderApple) GetClientSecretSigningKeyHashOk() (*string, bool) {
+	if o == nil || IsNil(o.ClientSecretSigningKeyHash) {
+		return nil, false
+	}
+	return o.ClientSecretSigningKeyHash, true
+}
+
+// HasClientSecretSigningKeyHash returns a boolean if a field has been set.
+func (o *IdentityProviderApple) HasClientSecretSigningKeyHash() bool {
+	if o != nil && !IsNil(o.ClientSecretSigningKeyHash) {
+		return true
+	}
+
+	return false
+}
+
+// SetClientSecretSigningKeyHash gets a reference to the given string and assigns it to the ClientSecretSigningKeyHash field.
+func (o *IdentityProviderApple) SetClientSecretSigningKeyHash(v string) {
+	o.ClientSecretSigningKeyHash = &v
 }
 
 // GetKeyId returns the KeyId field value
@@ -568,7 +609,12 @@ func (o IdentityProviderApple) ToMap() (map[string]interface{}, error) {
 		toSerialize["updatedAt"] = o.UpdatedAt
 	}
 	toSerialize["clientId"] = o.ClientId
-	toSerialize["clientSecretSigningKey"] = o.ClientSecretSigningKey
+	if !IsNil(o.ClientSecretSigningKey) {
+		toSerialize["clientSecretSigningKey"] = o.ClientSecretSigningKey
+	}
+	if !IsNil(o.ClientSecretSigningKeyHash) {
+		toSerialize["clientSecretSigningKeyHash"] = o.ClientSecretSigningKeyHash
+	}
 	toSerialize["keyId"] = o.KeyId
 	toSerialize["teamId"] = o.TeamId
 	return toSerialize, nil

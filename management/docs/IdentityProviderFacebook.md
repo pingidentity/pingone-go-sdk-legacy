@@ -17,13 +17,14 @@ Name | Type | Description | Notes
 **CreatedAt** | Pointer to **string** | The time the resource was created. | [optional] [readonly] 
 **UpdatedAt** | Pointer to **string** | The time the resource was last updated. | [optional] [readonly] 
 **AppId** | **string** | A string that specifies the application ID from Facebook. This is a required property. | 
-**AppSecret** | **string** | A string that specifies the application secret from Facebook. This is a required property. | 
+**AppSecret** | Pointer to **string** | A string that specifies the application secret from Facebook. Required when creating the IdP. Omit it when updating to retain the existing secret. | [optional] 
+**AppSecretHash** | Pointer to **string** | A SHA-256 hash of the application secret in &#x60;sha256:&lt;hash&gt;&#x60; format. This can be used to determine whether the application secret has changed. | [optional] [readonly] 
 
 ## Methods
 
 ### NewIdentityProviderFacebook
 
-`func NewIdentityProviderFacebook(enabled bool, name string, type_ EnumIdentityProviderExt, appId string, appSecret string, ) *IdentityProviderFacebook`
+`func NewIdentityProviderFacebook(enabled bool, name string, type_ EnumIdentityProviderExt, appId string, ) *IdentityProviderFacebook`
 
 NewIdentityProviderFacebook instantiates a new IdentityProviderFacebook object
 This constructor will assign default values to properties that have it defined,
@@ -362,6 +363,36 @@ and a boolean to check if the value has been set.
 
 SetAppSecret sets AppSecret field to given value.
 
+### HasAppSecret
+
+`func (o *IdentityProviderFacebook) HasAppSecret() bool`
+
+HasAppSecret returns a boolean if a field has been set.
+
+### GetAppSecretHash
+
+`func (o *IdentityProviderFacebook) GetAppSecretHash() string`
+
+GetAppSecretHash returns the AppSecretHash field if non-nil, zero value otherwise.
+
+### GetAppSecretHashOk
+
+`func (o *IdentityProviderFacebook) GetAppSecretHashOk() (*string, bool)`
+
+GetAppSecretHashOk returns a tuple with the AppSecretHash field if it's non-nil, zero value otherwise
+and a boolean to check if the value has been set.
+
+### SetAppSecretHash
+
+`func (o *IdentityProviderFacebook) SetAppSecretHash(v string)`
+
+SetAppSecretHash sets AppSecretHash field to given value.
+
+### HasAppSecretHash
+
+`func (o *IdentityProviderFacebook) HasAppSecretHash() bool`
+
+HasAppSecretHash returns a boolean if a field has been set.
 
 
 [[Back to Model list]](../README.md#documentation-for-models) [[Back to API list]](../README.md#documentation-for-api-endpoints) [[Back to README]](../README.md)

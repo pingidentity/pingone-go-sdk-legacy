@@ -17,9 +17,11 @@ Name | Type | Description | Notes
 **CreatedAt** | Pointer to **string** | The time the resource was created. | [optional] [readonly] 
 **UpdatedAt** | Pointer to **string** | The time the resource was last updated. | [optional] [readonly] 
 **AppId** | **string** | A string that specifies the application ID from Facebook. This is a required property. | 
-**AppSecret** | **string** | A string that specifies the application secret from Facebook. This is a required property. | 
+**AppSecret** | Pointer to **string** | A string that specifies the application secret from Facebook. Required when creating the IdP. Omit it when updating to retain the existing secret. | [optional] 
+**AppSecretHash** | Pointer to **string** | A SHA-256 hash of the application secret in &#x60;sha256:&lt;hash&gt;&#x60; format. This can be used to determine whether the application secret has changed. | [optional] [readonly] 
 **ClientId** | **string** | A string that specifies the application ID from the provider. This is a required property. | 
-**ClientSecret** | **string** | A string that specifies the application secret from the provider. This is a required property. | 
+**ClientSecret** | Pointer to **string** | A string that specifies the application secret from the provider. Required when creating the IdP. Omit it when updating to retain the existing secret. | [optional] 
+**ClientSecretHash** | Pointer to **string** | A SHA-256 hash of the client secret in &#x60;sha256:&lt;hash&gt;&#x60; format. This can be used to determine whether the client secret has changed. | [optional] [readonly] 
 **AuthorizationEndpoint** | **string** | A string that specifies the the OIDC identity provider&#39;s authorization endpoint. This value must be a URL that uses https. This is a required property. | 
 **DiscoveryEndpoint** | Pointer to **string** | A string that specifies the OIDC identity provider&#39;s discovery endpoint. This value must be a URL that uses https. | [optional] 
 **Issuer** | **string** | A string that specifies the issuer to which the authentication is sent for the OIDC identity provider. This value must be a URL that uses https. This is a required property. | 
@@ -30,7 +32,8 @@ Name | Type | Description | Notes
 **UserInfoEndpoint** | Pointer to **string** | A string that specifies the OIDC identity provider&#39;s userInfo endpoint. | [optional] 
 **PkceMethod** | Pointer to [**EnumIdentityProviderPKCEMethod**](EnumIdentityProviderPKCEMethod.md) |  | [optional] [default to ENUMIDENTITYPROVIDERPKCEMETHOD_NONE]
 **ExternalIdpAccountLinkingAttribute** | Pointer to **string** | A string that specifies the attribute to use as the account linking attribute. For SAML identity providers, this is typically the SAML &#x60;subject&#x60; attribute from the SAML assertion (&#x60;samlAssertion.subject&#x60;). A different SAML assertion attribute can be used instead, and the value must begin with &#x60;providerAttributes.&#x60; followed by the attribute name (for example, &#x60;providerAttributes.email&#x60;). The attribute must uniquely identify each user and be present in the SAML assertion. A mutable or non-unique value can cause PingOne to link an IdP account to the wrong PingOne user, which can lead to significant risks of account takeover or impersonation. When not set, PingOne uses &#x60;samlAssertion.subject&#x60;. | [optional] 
-**ClientSecretSigningKey** | **string** | A string that specifies the private key that is used to generate a client secret. This is a required property. | 
+**ClientSecretSigningKey** | Pointer to **string** | A string that specifies the private key that is used to generate a client secret. Required when creating the IdP. Omit it when updating to retain the existing signing key. | [optional] 
+**ClientSecretSigningKeyHash** | Pointer to **string** | A SHA-256 hash of the client secret signing key in &#x60;sha256:&lt;hash&gt;&#x60; format. This can be used to determine whether the signing key has changed. | [optional] [readonly] 
 **KeyId** | **string** | A 10-character string that Apple uses to identify an authentication key. This is a required property. | 
 **TeamId** | **string** | A 10-character string that Apple uses to identify teams. This is a required property. | 
 **ClientEnvironment** | **string** | A string that specifies the PayPal environment. Options are sandbox, and live. This is a required property. | 
@@ -51,7 +54,7 @@ Name | Type | Description | Notes
 
 ### NewIdentityProvider
 
-`func NewIdentityProvider(enabled bool, name string, type_ EnumIdentityProviderExt, appId string, appSecret string, clientId string, clientSecret string, authorizationEndpoint string, issuer string, jwksEndpoint string, scopes []string, tokenEndpoint string, tokenEndpointAuthMethod EnumIdentityProviderOIDCTokenAuthMethod, clientSecretSigningKey string, keyId string, teamId string, clientEnvironment string, idpEntityId string, idpVerification IdentityProviderSAMLAllOfIdpVerification, spEntityId string, ssoBinding EnumIdentityProviderSAMLSSOBinding, ssoEndpoint string, ) *IdentityProvider`
+`func NewIdentityProvider(enabled bool, name string, type_ EnumIdentityProviderExt, appId string, clientId string, authorizationEndpoint string, issuer string, jwksEndpoint string, scopes []string, tokenEndpoint string, tokenEndpointAuthMethod EnumIdentityProviderOIDCTokenAuthMethod, keyId string, teamId string, clientEnvironment string, idpEntityId string, idpVerification IdentityProviderSAMLAllOfIdpVerification, spEntityId string, ssoBinding EnumIdentityProviderSAMLSSOBinding, ssoEndpoint string, ) *IdentityProvider`
 
 NewIdentityProvider instantiates a new IdentityProvider object
 This constructor will assign default values to properties that have it defined,
@@ -390,6 +393,36 @@ and a boolean to check if the value has been set.
 
 SetAppSecret sets AppSecret field to given value.
 
+### HasAppSecret
+
+`func (o *IdentityProvider) HasAppSecret() bool`
+
+HasAppSecret returns a boolean if a field has been set.
+
+### GetAppSecretHash
+
+`func (o *IdentityProvider) GetAppSecretHash() string`
+
+GetAppSecretHash returns the AppSecretHash field if non-nil, zero value otherwise.
+
+### GetAppSecretHashOk
+
+`func (o *IdentityProvider) GetAppSecretHashOk() (*string, bool)`
+
+GetAppSecretHashOk returns a tuple with the AppSecretHash field if it's non-nil, zero value otherwise
+and a boolean to check if the value has been set.
+
+### SetAppSecretHash
+
+`func (o *IdentityProvider) SetAppSecretHash(v string)`
+
+SetAppSecretHash sets AppSecretHash field to given value.
+
+### HasAppSecretHash
+
+`func (o *IdentityProvider) HasAppSecretHash() bool`
+
+HasAppSecretHash returns a boolean if a field has been set.
 
 ### GetClientId
 
@@ -430,6 +463,36 @@ and a boolean to check if the value has been set.
 
 SetClientSecret sets ClientSecret field to given value.
 
+### HasClientSecret
+
+`func (o *IdentityProvider) HasClientSecret() bool`
+
+HasClientSecret returns a boolean if a field has been set.
+
+### GetClientSecretHash
+
+`func (o *IdentityProvider) GetClientSecretHash() string`
+
+GetClientSecretHash returns the ClientSecretHash field if non-nil, zero value otherwise.
+
+### GetClientSecretHashOk
+
+`func (o *IdentityProvider) GetClientSecretHashOk() (*string, bool)`
+
+GetClientSecretHashOk returns a tuple with the ClientSecretHash field if it's non-nil, zero value otherwise
+and a boolean to check if the value has been set.
+
+### SetClientSecretHash
+
+`func (o *IdentityProvider) SetClientSecretHash(v string)`
+
+SetClientSecretHash sets ClientSecretHash field to given value.
+
+### HasClientSecretHash
+
+`func (o *IdentityProvider) HasClientSecretHash() bool`
+
+HasClientSecretHash returns a boolean if a field has been set.
 
 ### GetAuthorizationEndpoint
 
@@ -670,6 +733,36 @@ and a boolean to check if the value has been set.
 
 SetClientSecretSigningKey sets ClientSecretSigningKey field to given value.
 
+### HasClientSecretSigningKey
+
+`func (o *IdentityProvider) HasClientSecretSigningKey() bool`
+
+HasClientSecretSigningKey returns a boolean if a field has been set.
+
+### GetClientSecretSigningKeyHash
+
+`func (o *IdentityProvider) GetClientSecretSigningKeyHash() string`
+
+GetClientSecretSigningKeyHash returns the ClientSecretSigningKeyHash field if non-nil, zero value otherwise.
+
+### GetClientSecretSigningKeyHashOk
+
+`func (o *IdentityProvider) GetClientSecretSigningKeyHashOk() (*string, bool)`
+
+GetClientSecretSigningKeyHashOk returns a tuple with the ClientSecretSigningKeyHash field if it's non-nil, zero value otherwise
+and a boolean to check if the value has been set.
+
+### SetClientSecretSigningKeyHash
+
+`func (o *IdentityProvider) SetClientSecretSigningKeyHash(v string)`
+
+SetClientSecretSigningKeyHash sets ClientSecretSigningKeyHash field to given value.
+
+### HasClientSecretSigningKeyHash
+
+`func (o *IdentityProvider) HasClientSecretSigningKeyHash() bool`
+
+HasClientSecretSigningKeyHash returns a boolean if a field has been set.
 
 ### GetKeyId
 

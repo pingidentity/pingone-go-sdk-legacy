@@ -41,8 +41,10 @@ type IdentityProviderOIDC struct {
 	AuthorizationEndpoint string `json:"authorizationEndpoint"`
 	// A string that specifies the application ID from the OIDC identity provider. This is a required property.
 	ClientId string `json:"clientId"`
-	// A string that specifies the application secret from the OIDC identity provider. This is a required property.
-	ClientSecret string `json:"clientSecret"`
+	// A string that specifies the application secret from the OIDC identity provider. Required when creating the IdP. Omit it when updating to retain the existing secret.
+	ClientSecret *string `json:"clientSecret,omitempty"`
+	// A SHA-256 hash of the client secret in `sha256:<hash>` format. This can be used to determine whether the client secret has changed.
+	ClientSecretHash *string `json:"clientSecretHash,omitempty"`
 	// A string that specifies the OIDC identity provider's discovery endpoint. This value must be a URL that uses https.
 	DiscoveryEndpoint *string `json:"discoveryEndpoint,omitempty"`
 	// A string that specifies the issuer to which the authentication is sent for the OIDC identity provider. This value must be a URL that uses https. This is a required property.
@@ -65,14 +67,13 @@ type IdentityProviderOIDC struct {
 // This constructor will assign default values to properties that have it defined,
 // and makes sure properties required by API are set, but the set of arguments
 // will change when the set of required properties is changed
-func NewIdentityProviderOIDC(enabled bool, name string, type_ EnumIdentityProviderExt, authorizationEndpoint string, clientId string, clientSecret string, issuer string, jwksEndpoint string, scopes []string, tokenEndpoint string, tokenEndpointAuthMethod EnumIdentityProviderOIDCTokenAuthMethod) *IdentityProviderOIDC {
+func NewIdentityProviderOIDC(enabled bool, name string, type_ EnumIdentityProviderExt, authorizationEndpoint string, clientId string, issuer string, jwksEndpoint string, scopes []string, tokenEndpoint string, tokenEndpointAuthMethod EnumIdentityProviderOIDCTokenAuthMethod) *IdentityProviderOIDC {
 	this := IdentityProviderOIDC{}
 	this.Enabled = enabled
 	this.Name = name
 	this.Type = type_
 	this.AuthorizationEndpoint = authorizationEndpoint
 	this.ClientId = clientId
-	this.ClientSecret = clientSecret
 	this.Issuer = issuer
 	this.JwksEndpoint = jwksEndpoint
 	this.Scopes = scopes
@@ -503,28 +504,68 @@ func (o *IdentityProviderOIDC) SetClientId(v string) {
 	o.ClientId = v
 }
 
-// GetClientSecret returns the ClientSecret field value
+// GetClientSecret returns the ClientSecret field value if set, zero value otherwise.
 func (o *IdentityProviderOIDC) GetClientSecret() string {
-	if o == nil {
+	if o == nil || IsNil(o.ClientSecret) {
 		var ret string
 		return ret
 	}
-
-	return o.ClientSecret
+	return *o.ClientSecret
 }
 
-// GetClientSecretOk returns a tuple with the ClientSecret field value
+// GetClientSecretOk returns a tuple with the ClientSecret field value if set, nil otherwise
 // and a boolean to check if the value has been set.
 func (o *IdentityProviderOIDC) GetClientSecretOk() (*string, bool) {
-	if o == nil {
+	if o == nil || IsNil(o.ClientSecret) {
 		return nil, false
 	}
-	return &o.ClientSecret, true
+	return o.ClientSecret, true
 }
 
-// SetClientSecret sets field value
+// HasClientSecret returns a boolean if a field has been set.
+func (o *IdentityProviderOIDC) HasClientSecret() bool {
+	if o != nil && !IsNil(o.ClientSecret) {
+		return true
+	}
+
+	return false
+}
+
+// SetClientSecret gets a reference to the given string and assigns it to the ClientSecret field.
 func (o *IdentityProviderOIDC) SetClientSecret(v string) {
-	o.ClientSecret = v
+	o.ClientSecret = &v
+}
+
+// GetClientSecretHash returns the ClientSecretHash field value if set, zero value otherwise.
+func (o *IdentityProviderOIDC) GetClientSecretHash() string {
+	if o == nil || IsNil(o.ClientSecretHash) {
+		var ret string
+		return ret
+	}
+	return *o.ClientSecretHash
+}
+
+// GetClientSecretHashOk returns a tuple with the ClientSecretHash field value if set, nil otherwise
+// and a boolean to check if the value has been set.
+func (o *IdentityProviderOIDC) GetClientSecretHashOk() (*string, bool) {
+	if o == nil || IsNil(o.ClientSecretHash) {
+		return nil, false
+	}
+	return o.ClientSecretHash, true
+}
+
+// HasClientSecretHash returns a boolean if a field has been set.
+func (o *IdentityProviderOIDC) HasClientSecretHash() bool {
+	if o != nil && !IsNil(o.ClientSecretHash) {
+		return true
+	}
+
+	return false
+}
+
+// SetClientSecretHash gets a reference to the given string and assigns it to the ClientSecretHash field.
+func (o *IdentityProviderOIDC) SetClientSecretHash(v string) {
+	o.ClientSecretHash = &v
 }
 
 // GetDiscoveryEndpoint returns the DiscoveryEndpoint field value if set, zero value otherwise.
@@ -817,7 +858,12 @@ func (o IdentityProviderOIDC) ToMap() (map[string]interface{}, error) {
 	}
 	toSerialize["authorizationEndpoint"] = o.AuthorizationEndpoint
 	toSerialize["clientId"] = o.ClientId
-	toSerialize["clientSecret"] = o.ClientSecret
+	if !IsNil(o.ClientSecret) {
+		toSerialize["clientSecret"] = o.ClientSecret
+	}
+	if !IsNil(o.ClientSecretHash) {
+		toSerialize["clientSecretHash"] = o.ClientSecretHash
+	}
 	if !IsNil(o.DiscoveryEndpoint) {
 		toSerialize["discoveryEndpoint"] = o.DiscoveryEndpoint
 	}
